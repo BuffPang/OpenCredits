@@ -1,0 +1,23 @@
+{
+    "legacy_addon_id": "OpenCredits_Credits",
+    "title": "OpenCredits",
+    "description": "",
+    "version_id": 1000170,
+    "version_string": "1.0.1",
+    "dev": "techwiz18",
+    "dev_url": "https://github.com/techwiz18/open-credits",
+    "faq_url": "",
+    "support_url": "https://github.com/techwiz18/open-credits/issues",
+    "extra_urls": [],
+    "require": {
+        "XF": [
+            2030000,
+            "XenForo 2.3.0+"
+        ],
+        "php": [
+            "8.2.0",
+            "PHP 8.2.0+"
+        ]
+    },
+    "icon": "fa-coins"
+}

@@ -1,0 +1,84 @@
+PASS one valid submission response
+PASS one valid database
+  database=[105,15,2]
+PASS identical retry response
+PASS identical retry no writes
+  database=[105,15,2]
+PASS changed payload refused
+PASS changed payload no writes
+  database=[105,15,2]
+PASS four workers at barrier
+PASS concurrent worker response
+  {"connection":113,"result":true} 
+PASS concurrent worker response
+  {"connection":116,"result":true} 
+PASS concurrent worker response
+  {"connection":114,"result":true} 
+PASS concurrent worker response
+  {"connection":115,"result":true} 
+PASS independent connections
+PASS same token exactly one transfer
+  database=[100,20,4]
+PASS distinct token one
+PASS distinct token two
+PASS two intentional transfers
+  database=[90,30,8]
+PASS failed transfer response
+PASS failed transfer rolled back
+  database=[90,30,8]
+PASS corrected retry response
+PASS corrected retry applied
+  database=[85,35,10]
+PASS lost response retry no writes
+  database=[85,35,10]
+PASS other sender replay refused
+PASS other sender replay no writes
+  database=[30,35,5]
+PASS expired/malformed refused
+PASS expired/malformed refused
+PASS expired/malformed refused
+PASS expired/malformed refused
+PASS expired/malformed no writes
+  database=[85,35,10]
+PASS during caller response
+PASS during financial state
+  database=[85,35,10]
+PASS during retry response
+PASS during retry state
+  database=[84,36,12]
+PASS before_commit caller response
+PASS before_commit financial state
+  database=[84,36,12]
+PASS before_commit retry response
+PASS before_commit retry state
+  database=[83,37,14]
+PASS after_commit caller response
+PASS after_commit financial state
+  database=[82,38,16]
+PASS after_commit retry response
+PASS after_commit retry state
+  database=[82,38,16]
+PASS event caller response
+PASS event financial state
+  database=[81,39,18]
+PASS event retry response
+PASS event retry state
+  database=[81,39,18]
+PASS notification caller response
+PASS notification financial state
+  database=[80,40,20]
+PASS notification retry response
+PASS notification retry state
+  database=[80,40,20]
+PASS adjust event failure still succeeds
+PASS adjust committed amount
+PASS redeem event failure still succeeds
+PASS redeem committed amount
+PASS content callback failure still succeeds
+PASS content state consistent
+PASS actual XF event listener failure response
+PASS actual XF event listener failure state
+  database=[82,42,22]
+PASS actual XF dispatch invoked
+PASS entity form token valid
+ALL FOLLOWUP CHECKS PASS

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class_extensions>
+  <extension from_class="XF\Alert\User" to_class="OpenCredits\Credits\XF\Alert\User" execute_order="10" active="1"/>
+  <extension from_class="XF\Entity\User" to_class="OpenCredits\Credits\XF\Entity\User" execute_order="10" active="1"/>
+  <extension from_class="XF\Pub\Controller\ThreadController" to_class="OpenCredits\Credits\XF\Pub\Controller\ThreadController" execute_order="10" active="1"/>
+</class_extensions>

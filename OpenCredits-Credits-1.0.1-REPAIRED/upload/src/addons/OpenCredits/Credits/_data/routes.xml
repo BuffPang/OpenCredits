@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="oc-codes" format=":int&lt;code_id&gt;" controller="OpenCredits\Credits\Admin\Controller\Codes"/>
+  <route route_type="admin" route_prefix="oc-currencies" format=":int&lt;currency_id&gt;" controller="OpenCredits\Credits\Admin\Controller\Currency"/>
+  <route route_type="admin" route_prefix="oc-events" format=":int&lt;event_id&gt;" controller="OpenCredits\Credits\Admin\Controller\CreditEvent"/>
+  <route route_type="admin" route_prefix="oc-tools" controller="OpenCredits\Credits\Admin\Controller\Tools"/>
+  <route route_type="public" route_prefix="credits" controller="OpenCredits\Credits\Pub\Controller\Credits" context="ocCredits"/>
+</routes>

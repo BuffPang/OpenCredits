@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+  <permission permission_group_id="general" permission_id="ocChargeFree" permission_type="flag" interface_group_id="ocCredits" display_order="30"/>
+  <permission permission_group_id="general" permission_id="ocTransfer" permission_type="flag" interface_group_id="ocCredits" display_order="20"/>
+  <permission permission_group_id="general" permission_id="ocView" permission_type="flag" interface_group_id="ocCredits" display_order="10"/>
+</permissions>

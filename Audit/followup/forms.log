@@ -1,0 +1,4 @@
+rendered credits_index bytes=1665 transfer_fields=1
+PASS credits_index rendered valid sender-bound token and CSRF field
+rendered credits_member bytes=1576 transfer_fields=1
+PASS credits_member rendered valid sender-bound token and CSRF field

@@ -1,0 +1,155 @@
+Uninstalling . . .
+Complete.
+
+Running clean up tasks...
+Deleting... Add-on data (XF\AddOn\DataType\WidgetPosition)
+
+tables=0 user_column=0
+xf_code_event_listener=0
+xf_class_extension=0
+xf_route=0
+xf_template=0
+PASS schema uninstalled
+Installing . . . . . . . . . . . . . . . .
+Complete.
+
+Importing add-on data
+Importing... Add-on data (Admin navigation)
+Importing... Add-on data (Admin permission)
+Importing... Add-on data (Bb codes)
+Importing... Add-on data (Class extensions)
+Importing... Add-on data (Code events)
+Importing... Add-on data (Code event listeners)
+Importing... Add-on data (Cron)
+Importing... Add-on data (Navigation)
+Importing... Add-on data (Options)
+Importing... Add-on data (Option groups)
+Importing... Add-on data (Permissions)
+Importing... Add-on data (Permission interface groups)
+Importing... Add-on data (Phrases)
+Importing... Add-on data (Routes)
+Importing... Add-on data (Templates)
+Importing... Add-on data (Template modifications)
+Importing... Add-on data (Widget definitions)
+
+
+Running clean up tasks...
+Rebuilding... Permissions (7)
+
+Upgrading OpenCredits from 1.0.0 to 1.0.1...
+Upgrading
+Complete.
+
+Importing add-on data
+Importing... Add-on data (Admin navigation)
+Importing... Add-on data (Admin permission)
+Importing... Add-on data (Bb codes)
+Importing... Add-on data (Class extensions)
+Importing... Add-on data (Code events)
+Importing... Add-on data (Code event listeners)
+Importing... Add-on data (Cron)
+Importing... Add-on data (Navigation)
+Importing... Add-on data (Options)
+Importing... Add-on data (Option groups)
+Importing... Add-on data (Permissions)
+Importing... Add-on data (Permission interface groups)
+Importing... Add-on data (Phrases)
+Importing... Add-on data (Routes)
+Importing... Add-on data (Templates)
+Importing... Add-on data (Template modifications)
+Importing... Add-on data (Widget definitions)
+
+tables=12 user_column=1
+xf_code_event_listener=9
+xf_class_extension=3
+xf_route=5
+xf_template=20
+PASS schema installed
+Uninstalling . . .
+Complete.
+
+Running clean up tasks...
+Deleting... Add-on data (XF\AddOn\DataType\WidgetPosition)
+
+tables=0 user_column=0
+xf_code_event_listener=0
+xf_class_extension=0
+xf_route=0
+xf_template=0
+PASS schema uninstalled
+Installing . . . . . . . . . . . . . . . . .
+Complete.
+
+Importing add-on data
+Importing... Add-on data (Admin navigation)
+Importing... Add-on data (Admin permission)
+Importing... Add-on data (Bb codes)
+Importing... Add-on data (Class extensions)
+Importing... Add-on data (Code events)
+Importing... Add-on data (Code event listeners)
+Importing... Add-on data (Cron)
+Importing... Add-on data (Navigation)
+Importing... Add-on data (Options)
+Importing... Add-on data (Option groups)
+Importing... Add-on data (Permissions)
+Importing... Add-on data (Permission interface groups)
+Importing... Add-on data (Phrases)
+Importing... Add-on data (Routes)
+Importing... Add-on data (Templates)
+Importing... Add-on data (Template modifications)
+Importing... Add-on data (Widget definitions)
+
+
+Running clean up tasks...
+Rebuilding... Permissions (7)
+
+tables=12 user_column=1
+xf_code_event_listener=9
+xf_class_extension=3
+xf_route=5
+xf_template=20
+PASS schema installed
+Uninstalling . . .
+Complete.
+
+Running clean up tasks...
+Deleting... Add-on data (XF\AddOn\DataType\WidgetPosition)
+
+tables=0 user_column=0
+xf_code_event_listener=0
+xf_class_extension=0
+xf_route=0
+xf_template=0
+PASS schema uninstalled
+Installing . . . . . . . . . . . . . . . . .
+Complete.
+
+Importing add-on data
+Importing... Add-on data (Admin navigation)
+Importing... Add-on data (Admin permission)
+Importing... Add-on data (Bb codes)
+Importing... Add-on data (Class extensions)
+Importing... Add-on data (Code events)
+Importing... Add-on data (Code event listeners)
+Importing... Add-on data (Cron)
+Importing... Add-on data (Navigation)
+Importing... Add-on data (Options)
+Importing... Add-on data (Option groups)
+Importing... Add-on data (Permissions)
+Importing... Add-on data (Permission interface groups)
+Importing... Add-on data (Phrases)
+Importing... Add-on data (Routes)
+Importing... Add-on data (Templates)
+Importing... Add-on data (Template modifications)
+Importing... Add-on data (Widget definitions)
+
+
+Running clean up tasks...
+Rebuilding... Permissions (7)
+
+tables=12 user_column=1
+xf_code_event_listener=9
+xf_class_extension=3
+xf_route=5
+xf_template=20
+PASS schema installed
