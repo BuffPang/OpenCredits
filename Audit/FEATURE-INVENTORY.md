@@ -1,0 +1,3 @@
+# Feature inventory — source-based, not runtime-verified
+
+Existing design includes multiple decimal currencies with configurable negative balances, event rewards, daily login, user balances and transaction history, member transfers, codes/redemption, paid-content BBCode/unlock, inflation limits and demurrage, backfill, history pruning, administrator management and adjustments, balance rebuilding, display integrations and top-holder widget. Actual behavior and completeness remain to be audited and tested. Registration-level inventory is in `registrations-inventory.md`; every source file is listed in `source-inventory.txt`. No feature has been removed or redesigned.

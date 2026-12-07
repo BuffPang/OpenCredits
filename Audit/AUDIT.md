@@ -1,0 +1,15 @@
+# OpenCredits 1.0.0 — audit baseline and current state
+
+Date: 2026-12-07. **Incomplete preliminary audit; not a security or compatibility clearance.** No source repairs or installation performed. Do not deploy based on these results.
+
+## Provenance
+Original: `OpenCredits-Credits-1.0.0.zip`, downloaded from https://nukezero.com/OpenCredits-Credits-1.0.0.zip. SHA-256 `f39b86764f26d6c83a5d982826f66c06eca206259dbf0f751e61fa65689ef8e3`; `unzip -t` succeeded. `original/` is the extraction; `working/` is the separate working copy. `source-inventory.txt` lists all 63 source files and `source-sha256.txt` gives per-file hashes. The archive is retained unmodified. The original archive was not a Git checkout; the enclosing XenForo workspace was not a Git repository. Initialized a separate working-copy baseline branch `audit/opencredits-1.0.0`, commit `12ff776e8d5fca4745756f42042a19216f493f50`; initial working tree clean. No core changes.
+
+## Identity and metadata
+Actual path `upload/src/addons/OpenCredits/Credits`; namespace `OpenCredits\\Credits`, add-on ID `OpenCredits/Credits`, legacy ID `OpenCredits_Credits`, author `techwiz18`, version 1.0.0 / 1000070. Metadata requires XF 2.3.0+ and PHP 8.2.0+; this is a declaration, not proof of compatibility. Distribution has 33 PHP, 27 XML, 2 JSON and 1 JS files. No bundled Composer manifest found in the source inventory. External dependencies and all external-call paths are not yet exhaustively verified.
+
+## Integration and schema inventory
+`registrations-inventory.md` enumerates every direct XML registration, including 9 listeners, 5 routes, 3 class extensions, 3 member permissions, one admin permission, one scheduled cron entry, templates, and 0 API scopes. PHP classes and static assets are listed in `source-inventory.txt`; this is an inventory, not a completed behavioral audit. `schema-declarations.txt` indexes source declarations; `Setup.php` defines `xf_oc_currency`, `xf_oc_event`, `xf_oc_transaction`, `xf_oc_balance`, `xf_oc_code`, `xf_oc_snapshot`, `xf_oc_charge`, `xf_oc_backfill`, `xf_oc_inflation`, `xf_oc_faucet`, `xf_oc_daily_claim`, and `xf_user.oc_credits`. Source uses decimal amounts and supports multiple currencies and optionally negative balances; these are existing design choices, not to be redesigned. Actual installed schema, foreign keys, collation, upgrades and uninstall have NOT been verified. Setup source is the present inventory authority, not a claim that every upgrade path has the same schema.
+
+## Known scope limitations
+The source is approximately 7,263 PHP lines plus XML/JS. Only a targeted initial review of entry points, transaction/award flow, metadata and setup declarations has occurred; every source file has **not** been audited. No complete auth, accounting, performance, database-lock graph or dependency analysis has been completed. The independent-connection, HTTP, browser and lifecycle tests are not performed. Review `FINDINGS.md` before any use. Full investigation must precede remediation; no changes are justified solely by these preliminary notes.

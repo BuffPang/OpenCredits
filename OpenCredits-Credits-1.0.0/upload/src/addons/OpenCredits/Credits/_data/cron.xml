@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cron>
+  <entry entry_id="ocDemurrage" cron_class="OpenCredits\Credits\Cron\Demurrage" cron_method="run" active="1"><![CDATA[{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[7,22,37,52]}]]></entry>
+</cron>
