@@ -1,0 +1,35 @@
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Admin/Controller/Codes.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Admin/Controller/CreditEvent.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Admin/Controller/Currency.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Admin/Controller/Tools.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/BbCode/Charge.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Cli/Command/Demurrage.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Cli/Command/Rebuild.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Cron/DailyLogin.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Cron/Demurrage.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Entity/Code.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Entity/CreditEvent.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Entity/Currency.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Entity/Transaction.php
+
+Deprecated: OpenCredits\Credits\Listener::visitorSetup(): Implicitly marking parameter $user as nullable is deprecated, the explicit nullable type must be used instead in working/upload/src/addons/OpenCredits/Credits/Listener.php on line 155
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Listener.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Pub/Controller/Credits.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/AccountStanding.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/AwardScope.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/BackfillRunner.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/ChargeAccess.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/ContentCharge.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/DemurrageRunner.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/HistoryPrune.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/InflationClamp.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/Ledger.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/LedgerWrite.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/RequestCache.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/Transact.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Service/WalletView.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Setup.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/Widget/TopHolders.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/XF/Alert/User.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/XF/Entity/User.php
+No syntax errors detected in working/upload/src/addons/OpenCredits/Credits/XF/Pub/Controller/ThreadController.php
