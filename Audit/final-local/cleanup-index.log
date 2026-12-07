@@ -1,0 +1,1 @@
+PASS cleanup EXPLAIN key=created_date type=range

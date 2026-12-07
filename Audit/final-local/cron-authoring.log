@@ -1,0 +1,11 @@
+
+ [OK] Cron class created at                                                     
+      /tmp/oc-stabilization/board/src/addons/OpenCredits/Credits/Cron/TransferRe
+      quests.php                                                                
+
+ [OK] Method 'run' added to                                                     
+      /tmp/oc-stabilization/board/src/addons/OpenCredits/Credits/Cron/TransferRe
+      quests.php                                                                
+
+ [OK] Cron entry 'ocTransferReceiptCleanup' registered (hourly at :43)          
+

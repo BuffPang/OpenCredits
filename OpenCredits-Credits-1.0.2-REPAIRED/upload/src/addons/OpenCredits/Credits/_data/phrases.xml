@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="admin_navigation.ocCodes" version_id="924" version_string="0.10.0-dev"><![CDATA[Redeem codes]]></phrase>
+  <phrase title="admin_navigation.ocCredits" version_id="700" version_string="0.7.0"><![CDATA[Credits]]></phrase>
+  <phrase title="admin_navigation.ocCurrencies" version_id="700" version_string="0.7.0"><![CDATA[Currencies]]></phrase>
+  <phrase title="admin_navigation.ocEvents" version_id="700" version_string="0.7.0"><![CDATA[Earning events]]></phrase>
+  <phrase title="admin_navigation.ocTools" version_id="903" version_string="0.9.3"><![CDATA[Tools
+]]></phrase>
+  <phrase title="admin_permission.ocCredits" version_id="700" version_string="0.7.0"><![CDATA[Manage credits (currencies and earning events)]]></phrase>
+  <phrase title="alert_opt_out.user_oc_earn" version_id="923" version_string="0.10.0-dev"><![CDATA[Earns credits]]></phrase>
+  <phrase title="cron_entry.ocDemurrage" version_id="939" version_string="0.12.0"><![CDATA[Demurrage]]></phrase>
+  <phrase title="cron_entry.ocTransferReceiptCleanup" version_id="1000270" version_string="1.0.2"><![CDATA[OpenCredits: clean expired transfer receipts]]></phrase>
+  <phrase title="custom_bb_code_desc.charge" version_id="936" version_string="0.12.0-dev"><![CDATA[Shows a locked box in place of the content until the reader pays credits; the author is credited.]]></phrase>
+  <phrase title="custom_bb_code_example.charge" version_id="937" version_string="0.12.0-dev"><![CDATA[[charge=10]This text is shown after payment.[/charge]]]></phrase>
+  <phrase title="custom_bb_code_output.charge" version_id="937" version_string="0.12.0-dev"><![CDATA[This text is shown after payment.]]></phrase>
+  <phrase title="custom_bb_code_title.charge" version_id="937" version_string="0.12.0-dev"><![CDATA[Charge (premium content)]]></phrase>
+  <phrase title="nav.ocCredits" version_id="904" version_string="0.9.4"><![CDATA[Credits]]></phrase>
+  <phrase title="oc_alert_earned" version_id="927" version_string="0.10.1-dev"><![CDATA[You earned {amount} — {reason}.]]></phrase>
+  <phrase title="oc_amount" version_id="927" version_string="0.10.1-dev"><![CDATA[Amount]]></phrase>
+  <phrase title="oc_cannot_receive" version_id="928" version_string="0.10.1"><![CDATA[This member cannot receive credits right now.]]></phrase>
+  <phrase title="oc_charge_author_stats_earned" version_id="934" version_string="0.12.0-dev"><![CDATA[{total} earned]]></phrase>
+  <phrase title="oc_charge_author_stats_unlocks_many" version_id="934" version_string="0.12.0-dev"><![CDATA[{count} members unlocked this content]]></phrase>
+  <phrase title="oc_charge_author_stats_unlocks_one" version_id="934" version_string="0.12.0-dev"><![CDATA[{count} member unlocked this content]]></phrase>
+  <phrase title="oc_charge_insufficient" version_id="932" version_string="0.11.0"><![CDATA[You have {balance}. This content costs {price}.]]></phrase>
+  <phrase title="oc_charge_invalid_price" version_id="936" version_string="0.12.0-dev"><![CDATA[This premium content has an invalid price.]]></phrase>
+  <phrase title="oc_charge_locked_title" version_id="932" version_string="0.11.0"><![CDATA[Premium content]]></phrase>
+  <phrase title="oc_charge_login" version_id="932" version_string="0.11.0"><![CDATA[Log in to unlock this content for {price}.]]></phrase>
+  <phrase title="oc_charge_price_hint" version_id="932" version_string="0.11.0"><![CDATA[Unlock this content for {price}. The author is credited.]]></phrase>
+  <phrase title="oc_charge_unavailable" version_id="936" version_string="0.12.0-dev"><![CDATA[This premium content is temporarily unavailable.]]></phrase>
+  <phrase title="oc_charge_unlock_for_x" version_id="932" version_string="0.11.0"><![CDATA[Unlock for {price}]]></phrase>
+  <phrase title="oc_code" version_id="927" version_string="0.10.1-dev"><![CDATA[Code]]></phrase>
+  <phrase title="oc_credits" version_id="300" version_string="0.3.0"><![CDATA[Credits]]></phrase>
+  <phrase title="oc_credits_history" version_id="300" version_string="0.3.0"><![CDATA[Credit history]]></phrase>
+  <phrase title="oc_day_board" version_id="929" version_string="0.11.0-dev"><![CDATA[Board time zone midnight]]></phrase>
+  <phrase title="oc_day_fixed" version_id="929" version_string="0.11.0-dev"><![CDATA[Fixed offset]]></phrase>
+  <phrase title="oc_day_utc" version_id="929" version_string="0.11.0-dev"><![CDATA[UTC midnight]]></phrase>
+  <phrase title="oc_open_wallet" version_id="938" version_string="0.12.0-dev"><![CDATA[Open wallet]]></phrase>
+  <phrase title="oc_per_page" version_id="938" version_string="0.12.0-dev"><![CDATA[Per page]]></phrase>
+  <phrase title="oc_profile_tab_auto" version_id="938" version_string="0.12.0-dev"><![CDATA[Auto (wallet on single-currency forums)]]></phrase>
+  <phrase title="oc_profile_tab_member" version_id="938" version_string="0.12.0-dev"><![CDATA[Always per-member card]]></phrase>
+  <phrase title="oc_profile_tab_wallet" version_id="938" version_string="0.12.0-dev"><![CDATA[Always wallet (own profile)]]></phrase>
+  <phrase title="oc_redeem" version_id="927" version_string="0.10.1-dev"><![CDATA[Redeem]]></phrase>
+  <phrase title="oc_redeem_a_code" version_id="927" version_string="0.10.1-dev"><![CDATA[Redeem a code]]></phrase>
+  <phrase title="oc_redeem_another" version_id="927" version_string="0.10.1-dev"><![CDATA[Redeem another]]></phrase>
+  <phrase title="oc_redeem_explain" version_id="927" version_string="0.10.1-dev"><![CDATA[Enter a coupon code to add credits to your balance. Each code can be redeemed once per member.]]></phrase>
+  <phrase title="oc_redeemed_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Added {amount} {currency} to your balance.]]></phrase>
+  <phrase title="oc_send_credits" version_id="938" version_string="0.12.0-dev"><![CDATA[Send credits]]></phrase>
+  <phrase title="oc_smallest_unit_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Smallest unit for {currency}: {step}.]]></phrase>
+  <phrase title="oc_switch_currency" version_id="927" version_string="0.10.1-dev"><![CDATA[Switch currency]]></phrase>
+  <phrase title="oc_to_user" version_id="927" version_string="0.10.1-dev"><![CDATA[To user]]></phrase>
+  <phrase title="oc_transfer" version_id="300" version_string="0.3.0"><![CDATA[Transfer]]></phrase>
+  <phrase title="oc_transfer_to" version_id="300" version_string="0.3.0"><![CDATA[Transfer credits]]></phrase>
+  <phrase title="oc_view_history" version_id="927" version_string="0.10.1-dev"><![CDATA[View history]]></phrase>
+  <phrase title="ocadm_active" version_id="927" version_string="0.10.1-dev"><![CDATA[Active]]></phrase>
+  <phrase title="ocadm_add_code" version_id="927" version_string="0.10.1-dev"><![CDATA[Add code]]></phrase>
+  <phrase title="ocadm_add_currency" version_id="927" version_string="0.10.1-dev"><![CDATA[Add currency]]></phrase>
+  <phrase title="ocadm_add_event" version_id="927" version_string="0.10.1-dev"><![CDATA[Add event]]></phrase>
+  <phrase title="ocadm_adjust_amount_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Positive grants, negative removes. Rounded to the currency's smallest unit (whole numbers for 0-decimal currencies); dust amounts are refused.]]></phrase>
+  <phrase title="ocadm_adjust_another" version_id="927" version_string="0.10.1-dev"><![CDATA[Adjust another member]]></phrase>
+  <phrase title="ocadm_adjust_explain" version_id="927" version_string="0.10.1-dev"><![CDATA[Grant or remove credits for a member. Positive amounts grant, negative amounts remove. Every adjustment is written through the transaction service and appears in the member's history.]]></phrase>
+  <phrase title="ocadm_adjust_logged" version_id="927" version_string="0.10.1-dev"><![CDATA[The change is logged in the transaction ledger with trigger admin_adjust.]]></phrase>
+  <phrase title="ocadm_adjust_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Adjust member credits]]></phrase>
+  <phrase title="ocadm_adjusted_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Adjusted {user} by {amount}. New balance: {balance}.]]></phrase>
+  <phrase title="ocadm_alert_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Notify the member when this event pays out. Members can opt out in their preferences.]]></phrase>
+  <phrase title="ocadm_allow_negative" version_id="927" version_string="0.10.1-dev"><![CDATA[Allow negative balances]]></phrase>
+  <phrase title="ocadm_allow_negative_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Applies to admin adjustments and charges. Member-to-member transfers can never overdraw, regardless of this setting.]]></phrase>
+  <phrase title="ocadm_amount_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Positive earns, negative charges. Quantized to the currency's decimals.]]></phrase>
+  <phrase title="ocadm_apply_adjustment" version_id="927" version_string="0.10.1-dev"><![CDATA[Apply adjustment]]></phrase>
+  <phrase title="ocadm_back_to_tools" version_id="927" version_string="0.10.1-dev"><![CDATA[Back to tools]]></phrase>
+  <phrase title="ocadm_backfill_explain" version_id="927" version_string="0.10.1-dev"><![CDATA[Awards credits for content created before OpenCredits was installed, using each event's current amount. One lump-sum row per member per event. Completed events are skipped unless forced.]]></phrase>
+  <phrase title="ocadm_backfill_option_x" version_id="927" version_string="0.10.1-dev"><![CDATA[{label} — {amount} {currency} each — {users} members with content]]></phrase>
+  <phrase title="ocadm_backfill_ran_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Awarded {count} historical transaction rows. Balances have been rebuilt from the full ledger.]]></phrase>
+  <phrase title="ocadm_backfill_skipped_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Skipped {count} already-completed events.]]></phrase>
+  <phrase title="ocadm_backfill_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Backfill historical content]]></phrase>
+  <phrase title="ocadm_code_amount_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Credits granted per redemption. Must be positive.]]></phrase>
+  <phrase title="ocadm_code_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Blank generates a random code. Stored uppercase letters A-Z and digits 2-9 — 0, 1, dashes and spaces are stripped, so avoid 0/1.]]></phrase>
+  <phrase title="ocadm_code_max_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[How many times this code can be redeemed in total. 0 = unlimited. Each member can still only redeem it once.]]></phrase>
+  <phrase title="ocadm_currencies" version_id="927" version_string="0.10.1-dev"><![CDATA[Currencies]]></phrase>
+  <phrase title="ocadm_currency" version_id="927" version_string="0.10.1-dev"><![CDATA[Currency]]></phrase>
+  <phrase title="ocadm_currency_active_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Inactive currencies earn nothing.]]></phrase>
+  <phrase title="ocadm_currency_sample_x" version_id="927" version_string="0.10.1-dev"><![CDATA[{sample} - {decimals} decimals]]></phrase>
+  <phrase title="ocadm_currency_stats" version_id="927" version_string="0.10.1-dev"><![CDATA[{c} currencies · {e} events · {t} ledger rows · {m} members with balances]]></phrase>
+  <phrase title="ocadm_day_board" version_id="929" version_string="0.11.0-dev"><![CDATA[Day starts at board midnight]]></phrase>
+  <phrase title="ocadm_day_fixed" version_id="929" version_string="0.11.0-dev"><![CDATA[Day starts at fixed offset]]></phrase>
+  <phrase title="ocadm_day_utc" version_id="929" version_string="0.11.0-dev"><![CDATA[Day starts at UTC midnight]]></phrase>
+  <phrase title="ocadm_decimals" version_id="927" version_string="0.10.1-dev"><![CDATA[Decimals]]></phrase>
+  <phrase title="ocadm_decimals_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Balances are stored to 2 decimal places.]]></phrase>
+  <phrase title="ocadm_demurrage_busy" version_id="940" version_string="0.13.0-dev"><![CDATA[Another demurrage pass is already in progress. Wait for it to finish, then re-run if needed.]]></phrase>
+  <phrase title="ocadm_demurrage_disabled" version_id="939" version_string="0.12.0"><![CDATA[Inflation control is disabled, the demurrage rate is 0, or the primary currency is unavailable. Configure it under OpenCredits options.]]></phrase>
+  <phrase title="ocadm_demurrage_done" version_id="939" version_string="0.12.0"><![CDATA[Demurrage applied to {accounts} account(s): {amount} {currency} burned.]]></phrase>
+  <phrase title="ocadm_demurrage_explain" version_id="939" version_string="0.12.0"><![CDATA[Demurrage burns a percentage of each member's primary-currency balance. The cron applies it once per period; this tool runs a pass immediately.]]></phrase>
+  <phrase title="ocadm_demurrage_force_note" version_id="939" version_string="0.12.0"><![CDATA[This ignores the configured period and runs a pass immediately.]]></phrase>
+  <phrase title="ocadm_demurrage_in_progress" version_id="940" version_string="0.13.0-dev"><![CDATA[A pass is currently in progress. Running now continues it.]]></phrase>
+  <phrase title="ocadm_demurrage_incomplete" version_id="940" version_string="0.13.0-dev"><![CDATA[Demurrage pass incomplete: {accounts} account(s), {amount} {currency} burned so far. Re-run to resume.]]></phrase>
+  <phrase title="ocadm_demurrage_last_run" version_id="939" version_string="0.12.0"><![CDATA[Last run: {date}]]></phrase>
+  <phrase title="ocadm_demurrage_last_run_never" version_id="939" version_string="0.12.0"><![CDATA[Last run: never]]></phrase>
+  <phrase title="ocadm_demurrage_next_run" version_id="939" version_string="0.12.0"><![CDATA[Next due: {date}]]></phrase>
+  <phrase title="ocadm_demurrage_none" version_id="939" version_string="0.12.0"><![CDATA[No positive primary-currency balances to burn.]]></phrase>
+  <phrase title="ocadm_demurrage_preview" version_id="939" version_string="0.12.0"><![CDATA[A pass now would affect {accounts} account(s) and burn {amount} {currency}.]]></phrase>
+  <phrase title="ocadm_demurrage_rate" version_id="939" version_string="0.12.0"><![CDATA[Rate: {rate}% every {days} day(s).]]></phrase>
+  <phrase title="ocadm_demurrage_run" version_id="939" version_string="0.12.0"><![CDATA[Run demurrage now]]></phrase>
+  <phrase title="ocadm_demurrage_title" version_id="939" version_string="0.12.0"><![CDATA[Apply demurrage]]></phrase>
+  <phrase title="ocadm_earning_events" version_id="927" version_string="0.10.1-dev"><![CDATA[Earning events]]></phrase>
+  <phrase title="ocadm_edit_code_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Edit code: {code}]]></phrase>
+  <phrase title="ocadm_edit_currency_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Edit currency: {title}]]></phrase>
+  <phrase title="ocadm_edit_event_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Edit event: {trigger}]]></phrase>
+  <phrase title="ocadm_event_completed_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Already completed]]></phrase>
+  <phrase title="ocadm_events_backfill_label" version_id="927" version_string="0.10.1-dev"><![CDATA[Events to backfill]]></phrase>
+  <phrase title="ocadm_expires_x" version_id="928" version_string="0.10.1"><![CDATA[expires {date}]]></phrase>
+  <phrase title="ocadm_expiry" version_id="927" version_string="0.10.1-dev"><![CDATA[Expiry date]]></phrase>
+  <phrase title="ocadm_expiry_placeholder" version_id="927" version_string="0.10.1-dev"><![CDATA[YYYY-MM-DD — blank means never]]></phrase>
+  <phrase title="ocadm_force_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Award again even for events that already completed. Use with care — members will be paid twice.]]></phrase>
+  <phrase title="ocadm_force_rerun" version_id="927" version_string="0.10.1-dev"><![CDATA[Force re-run]]></phrase>
+  <phrase title="ocadm_forum_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Thread/reply awards only for content in these forums. Other triggers ignore this.]]></phrase>
+  <phrase title="ocadm_forum_placeholder" version_id="927" version_string="0.10.1-dev"><![CDATA[Forum IDs, comma-separated — blank means all forums]]></phrase>
+  <phrase title="ocadm_groups_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Blank (nothing checked) means all groups.]]></phrase>
+  <phrase title="ocadm_hint_daily" version_id="928" version_string="0.10.1"><![CDATA[once per day, always]]></phrase>
+  <phrase title="ocadm_hint_each" version_id="928" version_string="0.10.1"><![CDATA[{amount} each]]></phrase>
+  <phrase title="ocadm_hint_inactive" version_id="928" version_string="0.10.1"><![CDATA[INACTIVE]]></phrase>
+  <phrase title="ocadm_hint_max_x" version_id="928" version_string="0.10.1"><![CDATA[max {n} per day]]></phrase>
+  <phrase title="ocadm_hint_no_alert" version_id="928" version_string="0.10.1"><![CDATA[no alert]]></phrase>
+  <phrase title="ocadm_hint_scoped" version_id="928" version_string="0.10.1"><![CDATA[scoped]]></phrase>
+  <phrase title="ocadm_hint_unlimited" version_id="928" version_string="0.10.1"><![CDATA[unlimited]]></phrase>
+  <phrase title="ocadm_max_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[How many times this event can pay out per member per day. 0 = unlimited. Daily visits always pay once per day regardless.]]></phrase>
+  <phrase title="ocadm_max_per_day" version_id="927" version_string="0.10.1-dev"><![CDATA[Max awards per day]]></phrase>
+  <phrase title="ocadm_max_total" version_id="927" version_string="0.10.1-dev"><![CDATA[Total redemptions]]></phrase>
+  <phrase title="ocadm_member" version_id="927" version_string="0.10.1-dev"><![CDATA[Member]]></phrase>
+  <phrase title="ocadm_no_codes" version_id="927" version_string="0.10.1-dev"><![CDATA[No redeem codes yet.]]></phrase>
+  <phrase title="ocadm_no_currencies" version_id="927" version_string="0.10.1-dev"><![CDATA[No currencies yet.]]></phrase>
+  <phrase title="ocadm_no_events" version_id="927" version_string="0.10.1-dev"><![CDATA[No earning events yet.]]></phrase>
+  <phrase title="ocadm_no_tools" version_id="927" version_string="0.10.1-dev"><![CDATA[No tools available.]]></phrase>
+  <phrase title="ocadm_note" version_id="927" version_string="0.10.1-dev"><![CDATA[Note]]></phrase>
+  <phrase title="ocadm_note_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Saved on the ledger row. Blank becomes “Admin adjustment”.]]></phrase>
+  <phrase title="ocadm_note_placeholder" version_id="927" version_string="0.10.1-dev"><![CDATA[Reason shown in history (e.g. event prize, correction)]]></phrase>
+  <phrase title="ocadm_older_than_days" version_id="930" version_string="0.11.0-dev"><![CDATA[Older than (days)]]></phrase>
+  <phrase title="ocadm_only_forums" version_id="927" version_string="0.10.1-dev"><![CDATA[Only in forums]]></phrase>
+  <phrase title="ocadm_only_groups" version_id="927" version_string="0.10.1-dev"><![CDATA[Only for user groups]]></phrase>
+  <phrase title="ocadm_only_member" version_id="927" version_string="0.10.1-dev"><![CDATA[Only this member]]></phrase>
+  <phrase title="ocadm_only_member_placeholder" version_id="927" version_string="0.10.1-dev"><![CDATA[Username — blank means everyone]]></phrase>
+  <phrase title="ocadm_prefix" version_id="927" version_string="0.10.1-dev"><![CDATA[Prefix]]></phrase>
+  <phrase title="ocadm_prefix_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Shown before the amount, e.g. $ or B$. Can be blank.]]></phrase>
+  <phrase title="ocadm_primary" version_id="927" version_string="0.10.1-dev"><![CDATA[Primary currency]]></phrase>
+  <phrase title="ocadm_primary_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Shown on the profile page. Exactly one currency is primary.]]></phrase>
+  <phrase title="ocadm_prune_explain" version_id="930" version_string="0.11.0-dev"><![CDATA[Deletes ledger rows older than the given age after folding their totals into per-member balance snapshots, so balances and rebuilds stay exact. Backfill markers and redeem records are always kept. This cannot be undone — the per-row history is gone.]]></phrase>
+  <phrase title="ocadm_prune_preview_x" version_id="930" version_string="0.11.0-dev"><![CDATA[{currency}: {rows} rows older than {days} days]]></phrase>
+  <phrase title="ocadm_prune_title" version_id="930" version_string="0.11.0-dev"><![CDATA[Prune history]]></phrase>
+  <phrase title="ocadm_pruned_x" version_id="930" version_string="0.11.0-dev"><![CDATA[Pruned {deleted} rows into {snapshots} snapshots. Balances are unchanged.]]></phrase>
+  <phrase title="ocadm_rebuild_explain" version_id="927" version_string="0.10.1-dev"><![CDATA[Recomputes every member's balance in every currency from the append-only transaction log. Use this if balances ever look wrong. Safe to run any time; takes seconds on most forums.]]></phrase>
+  <phrase title="ocadm_rebuild_now" version_id="927" version_string="0.10.1-dev"><![CDATA[Rebuild now]]></phrase>
+  <phrase title="ocadm_rebuild_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Rebuild balances]]></phrase>
+  <phrase title="ocadm_rebuilt_x" version_id="927" version_string="0.10.1-dev"><![CDATA[Rebuilt {count} balance rows from the transaction log. All wallet, postbit, and profile displays now reflect the ledger.]]></phrase>
+  <phrase title="ocadm_run_backfill" version_id="927" version_string="0.10.1-dev"><![CDATA[Run backfill]]></phrase>
+  <phrase title="ocadm_run_prune" version_id="930" version_string="0.11.0-dev"><![CDATA[Run prune]]></phrase>
+  <phrase title="ocadm_save" version_id="927" version_string="0.10.1-dev"><![CDATA[Save]]></phrase>
+  <phrase title="ocadm_send_alert" version_id="927" version_string="0.10.1-dev"><![CDATA[Send alert]]></phrase>
+  <phrase title="ocadm_suffix" version_id="927" version_string="0.10.1-dev"><![CDATA[Suffix]]></phrase>
+  <phrase title="ocadm_suffix_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Shown after the amount. Can be blank.]]></phrase>
+  <phrase title="ocadm_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Title]]></phrase>
+  <phrase title="ocadm_title_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Shown wherever the currency is named.]]></phrase>
+  <phrase title="ocadm_tool_adjust_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Grant or remove credits for a member. Fully logged with a note.]]></phrase>
+  <phrase title="ocadm_tool_adjust_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Adjust member credits]]></phrase>
+  <phrase title="ocadm_tool_backfill_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Award credits for pre-install posts and threads, per event and per member, with preview.]]></phrase>
+  <phrase title="ocadm_tool_backfill_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Backfill historical content]]></phrase>
+  <phrase title="ocadm_tool_demurrage_hint" version_id="939" version_string="0.12.0"><![CDATA[Burn the configured percentage of primary-currency balances now. The cron normally runs this once per period.]]></phrase>
+  <phrase title="ocadm_tool_demurrage_title" version_id="939" version_string="0.12.0"><![CDATA[Apply demurrage]]></phrase>
+  <phrase title="ocadm_tool_prune_hint" version_id="930" version_string="0.11.0-dev"><![CDATA[Summarize old ledger rows into balance snapshots and delete them. Totals stay exact.]]></phrase>
+  <phrase title="ocadm_tool_prune_title" version_id="930" version_string="0.11.0-dev"><![CDATA[Prune history]]></phrase>
+  <phrase title="ocadm_tool_rebuild_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Recompute every balance from the transaction log. Safe to run any time.]]></phrase>
+  <phrase title="ocadm_tool_rebuild_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Rebuild balances]]></phrase>
+  <phrase title="ocadm_tools_title" version_id="927" version_string="0.10.1-dev"><![CDATA[Tools]]></phrase>
+  <phrase title="ocadm_trigger" version_id="927" version_string="0.10.1-dev"><![CDATA[Trigger]]></phrase>
+  <phrase title="ocadm_trigger_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[What member action earns this event.]]></phrase>
+  <phrase title="ocadm_use_unlimited_x" version_id="928" version_string="0.10.1"><![CDATA[{used} used · unlimited]]></phrase>
+  <phrase title="ocadm_use_x" version_id="928" version_string="0.10.1"><![CDATA[{used} used]]></phrase>
+  <phrase title="ocadm_used_so_far" version_id="927" version_string="0.10.1-dev"><![CDATA[Used so far]]></phrase>
+  <phrase title="ocadm_username_placeholder" version_id="927" version_string="0.10.1-dev"><![CDATA[Username]]></phrase>
+  <phrase title="ocadm_visible" version_id="927" version_string="0.10.1-dev"><![CDATA[Visible]]></phrase>
+  <phrase title="ocadm_visible_hint" version_id="927" version_string="0.10.1-dev"><![CDATA[Shown in postbit, menus and profile lists.]]></phrase>
+  <phrase title="ocadm_widget_currency" version_id="931" version_string="0.11.0-dev"><![CDATA[Currency]]></phrase>
+  <phrase title="ocadm_widget_currency_primary" version_id="931" version_string="0.11.0-dev"><![CDATA[Primary currency]]></phrase>
+  <phrase title="ocadm_widget_guest_visibility" version_id="934" version_string="0.12.0-dev"><![CDATA[Guest visibility]]></phrase>
+  <phrase title="ocadm_widget_limit" version_id="931" version_string="0.11.0-dev"><![CDATA[Maximum entries]]></phrase>
+  <phrase title="ocadm_widget_show_guests" version_id="934" version_string="0.12.0-dev"><![CDATA[Show this widget to guests]]></phrase>
+  <phrase title="ocadm_widget_show_guests_hint" version_id="934" version_string="0.12.0-dev"><![CDATA[Logged-out visitors will see the leaderboard (they still cannot open wallets or history).]]></phrase>
+  <phrase title="ocadm_x_codes" version_id="927" version_string="0.10.1-dev"><![CDATA[{count} codes]]></phrase>
+  <phrase title="ocadm_x_events" version_id="927" version_string="0.10.1-dev"><![CDATA[{count} events]]></phrase>
+  <phrase title="option.ocDayBoundary" version_id="929" version_string="0.11.0-dev"><![CDATA[Daily boundary]]></phrase>
+  <phrase title="option.ocDayOffsetHours" version_id="929" version_string="0.11.0-dev"><![CDATA[Boundary offset hours]]></phrase>
+  <phrase title="option.ocHistoryRetentionDays" version_id="930" version_string="0.11.0-dev"><![CDATA[History retention days]]></phrase>
+  <phrase title="option.ocInflationBalanceCap" version_id="939" version_string="0.12.0"><![CDATA[Balance cap]]></phrase>
+  <phrase title="option.ocInflationDemurrageDays" version_id="939" version_string="0.12.0"><![CDATA[Demurrage period]]></phrase>
+  <phrase title="option.ocInflationDemurrageRate" version_id="939" version_string="0.12.0"><![CDATA[Demurrage rate]]></phrase>
+  <phrase title="option.ocInflationEnabled" version_id="939" version_string="0.12.0"><![CDATA[Enable inflation control]]></phrase>
+  <phrase title="option.ocInflationFaucetDaily" version_id="939" version_string="0.12.0"><![CDATA[Daily faucet cap]]></phrase>
+  <phrase title="option.ocProfileTabMode" version_id="938" version_string="0.12.0-dev"><![CDATA[Profile credits tab]]></phrase>
+  <phrase title="option.ocSendEarnAlerts" version_id="923" version_string="0.10.0-dev"><![CDATA[Send credit earn alerts]]></phrase>
+  <phrase title="option.ocShowMenu" version_id="913" version_string="0.9.13"><![CDATA[Show balance in account menu]]></phrase>
+  <phrase title="option.ocShowPostbit" version_id="913" version_string="0.9.13"><![CDATA[Show balances in postbit]]></phrase>
+  <phrase title="option.ocShowProfileStats" version_id="913" version_string="0.9.13"><![CDATA[Show primary balance on profiles]]></phrase>
+  <phrase title="option.ocShowProfileTab" version_id="913" version_string="0.9.13"><![CDATA[Show currencies tab on profiles]]></phrase>
+  <phrase title="option.ocShowTransfer" version_id="938" version_string="0.12.0-dev"><![CDATA[Show transfer]]></phrase>
+  <phrase title="option.ocShowWalletRedeem" version_id="938" version_string="0.12.0-dev"><![CDATA[Show redeem on the wallet]]></phrase>
+  <phrase title="option_explain.ocDayBoundary" version_id="929" version_string="0.11.0-dev"><![CDATA[When the earning day rolls over for daily visits, daily limits, and registration-day checks. UTC midnight is shared worldwide; board time follows Setup > Options > Basic board information; fixed offset shifts UTC by the hours below.]]></phrase>
+  <phrase title="option_explain.ocDayOffsetHours" version_id="929" version_string="0.11.0-dev"><![CDATA[Only used when the daily boundary is set to fixed offset. Range -12 to +14.]]></phrase>
+  <phrase title="option_explain.ocHistoryRetentionDays" version_id="930" version_string="0.11.0-dev"><![CDATA[Default lookback for history pruning: ledger rows older than this many days are summarized into balance snapshots and deleted. 0 keeps history forever. Backfill markers and redeem records are never deleted.]]></phrase>
+  <phrase title="option_explain.ocInflationBalanceCap" version_id="939" version_string="0.12.0"><![CDATA[Maximum primary-currency balance a member can reach from earnings and redemptions. 0 disables. Transfers and charges are not capped.]]></phrase>
+  <phrase title="option_explain.ocInflationDemurrageDays" version_id="939" version_string="0.12.0"><![CDATA[Days between demurrage passes.]]></phrase>
+  <phrase title="option_explain.ocInflationDemurrageRate" version_id="939" version_string="0.12.0"><![CDATA[Percentage of each primary-currency balance burned per period. 0 disables.]]></phrase>
+  <phrase title="option_explain.ocInflationEnabled" version_id="939" version_string="0.12.0"><![CDATA[Master switch for the primary currency's balance cap, daily faucet, and demurrage.]]></phrase>
+  <phrase title="option_explain.ocInflationFaucetDaily" version_id="939" version_string="0.12.0"><![CDATA[Maximum primary-currency credits a member can earn per day. 0 disables. All earning sources share the one allowance, and per-event daily limits still apply.
+]]></phrase>
+  <phrase title="option_explain.ocProfileTabMode" version_id="938" version_string="0.12.0-dev"><![CDATA[How the Credits tab on member profiles behaves. Auto loads the wallet when the forum has one visible active currency; Wallet always loads your wallet on your own profile; Member always shows the per-member balance card.]]></phrase>
+  <phrase title="option_explain.ocSendEarnAlerts" version_id="923" version_string="0.10.0-dev"><![CDATA[Master switch for "you earned credits" alerts (event awards and transfers received). Per-event toggles and member opt-outs still apply when this is on.]]></phrase>
+  <phrase title="option_explain.ocShowMenu" version_id="913" version_string="0.9.13"><![CDATA[Account dropdown lists visible currency balances.]]></phrase>
+  <phrase title="option_explain.ocShowPostbit" version_id="913" version_string="0.9.13"><![CDATA[Member posts show visible currency balances.]]></phrase>
+  <phrase title="option_explain.ocShowProfileStats" version_id="913" version_string="0.9.13"><![CDATA[Member pages show the primary currency balance.]]></phrase>
+  <phrase title="option_explain.ocShowProfileTab" version_id="913" version_string="0.9.13"><![CDATA[Member pages get a tab listing all currencies.]]></phrase>
+  <phrase title="option_explain.ocShowTransfer" version_id="938" version_string="0.12.0-dev"><![CDATA[Show the transfer form on the wallet and the send form on member profiles.]]></phrase>
+  <phrase title="option_explain.ocShowWalletRedeem" version_id="938" version_string="0.12.0-dev"><![CDATA[Show the redeem-code form on the credits wallet.]]></phrase>
+  <phrase title="option_group.ocCredits" version_id="938" version_string="0.12.0-dev"><![CDATA[OpenCredits]]></phrase>
+  <phrase title="permission.general_ocChargeFree" version_id="936" version_string="0.12.0-dev"><![CDATA[Bypass charge BBCode (view premium content free)]]></phrase>
+  <phrase title="permission.general_ocTransfer" version_id="600" version_string="0.6.0"><![CDATA[Transfer credits to other users]]></phrase>
+  <phrase title="permission.general_ocView" version_id="600" version_string="0.6.0"><![CDATA[View own credit wallet and history]]></phrase>
+  <phrase title="permission_interface.ocCredits" version_id="800" version_string="0.8.0"><![CDATA[Credits]]></phrase>
+  <phrase title="widget_def.oc_top_holders" version_id="931" version_string="0.11.0-dev"><![CDATA[Top credit holders]]></phrase>
+  <phrase title="widget_def_desc.oc_top_holders" version_id="931" version_string="0.11.0-dev"><![CDATA[Lists the members with the highest credit balances in the chosen currency.]]></phrase>
+</phrases>

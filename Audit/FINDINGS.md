@@ -1,4 +1,4 @@
-> Historical 1.0.0 baseline; current 1.0.1 scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
+> Historical 1.0.0 baseline; current release scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
 
 # Findings
 
@@ -61,3 +61,8 @@ add a unique index on `(user_id, note)` with the token as note prefix.
 ## Follow-up status
 
 OC-003 is now repaired for tokenized member-facing transfers in 1.0.1; the earlier "documented only" status is historical. OC-005 (post-commit side-effect exceptions) is repaired in the scoped interactive money paths and shared callbacks. See REPAIR-LOG.md, POST-COMMIT-REVIEW.md and ../FOLLOW-UP-REPORT.md for exact scope, test evidence and important remaining limitations. Neither change undoes OC-001 or OC-002.
+
+---
+## Final-local 1.0.2
+
+OC-006 receipt retention and OC-007 completed-retry ordering are repaired and regression-tested. OC-001, OC-002, OC-003 and the earlier post-COMMIT fixes remain. Details and remaining limitations: REPAIR-LOG.md and ../FOLLOW-UP-REPORT.md. The old indefinite-retention limitation is superseded by seven-day, bounded hourly cleanup. New transfers still enforce standing/currency/visibility/funds rules; completed retries match token/user/recipient/currency/normalized amount before new-transfer eligibility.

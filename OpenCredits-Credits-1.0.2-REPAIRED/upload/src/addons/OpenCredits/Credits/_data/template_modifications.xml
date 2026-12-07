@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="account_visitor_menu" modification_key="oc_credits_account_menu" description="Adds visible credit balances row to the account visitor menu" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[					<!--[XF:stats_pairs:above_points]-->]]></find>
+    <replace><![CDATA[					<xf:if is="$xf.options.ocShowMenu">
+					<xf:if is="$xf.visitor.hasPermission('general', 'ocView')">
+						<xf:foreach loop="$xf.visitor.oc_balances" value="$ocBalance">
+							<dl class="pairs pairs--justified fauxBlockLink">
+								<dt>{$ocBalance.title}</dt>
+								<dd>
+									<a href="{{ link('credits', '', {'currency_id': $ocBalance.currency_id}) }}" class="fauxBlockLink-linkRow u-concealed">
+										{$ocBalance.prefix}{$ocBalance.balance|number($ocBalance.decimals)}{$ocBalance.suffix}
+									</a>
+								</dd>
+							</dl>
+						</xf:foreach>
+					</xf:if>
+					</xf:if>
+					<!--[XF:stats_pairs:above_points]-->]]></replace>
+  </modification>
+  <modification type="admin" template="helper_criteria" modification_key="oc_credits_criteria" description="Adds more/fewer than X credits options to user criteria form" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[				<!--[XF:user:content_after_trophies]-->]]></find>
+    <replace><![CDATA[				<!--[XF:user:content_after_trophies]-->
+
+				<xf:option name="user_criteria[oc_credits_more][rule]" value="oc_credits_more" selected="{$criteria.oc_credits_more}"
+					label="User has at least X credits (primary currency):">
+					<xf:numberbox name="user_criteria[oc_credits_more][data][credits]" value="{$criteria.oc_credits_more.credits}"
+						size="8" min="0" step="0.01" />
+				</xf:option>
+
+				<xf:option name="user_criteria[oc_credits_fewer][rule]" value="oc_credits_fewer" selected="{$criteria.oc_credits_fewer}"
+					label="User has fewer than X credits (primary currency):">
+					<xf:numberbox name="user_criteria[oc_credits_fewer][data][credits]" value="{$criteria.oc_credits_fewer.credits}"
+						size="8" min="0" step="0.01" />
+				</xf:option>]]></replace>
+  </modification>
+  <modification type="public" template="member_macros" modification_key="oc_credits_profile_stats" description="Shows primary credit balance in member profile stats" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[	<!--[XF:stat_pairs:below_trophies]-->]]></find>
+    <replace><![CDATA[	<!--[XF:stat_pairs:below_trophies]-->
+	<xf:if is="$xf.visitor.hasPermission('general', 'ocView') and $user.canViewFullProfile()">
+	<xf:if is="$xf.options.ocShowProfileStats">
+	<xf:if is="$user.oc_primary">
+		<dl class="pairs pairs--rows pairs--rows--centered fauxBlockLink">
+			<dt>{$user.oc_primary.title}</dt>
+			<dd>
+				<xf:if is="$xf.options.ocShowProfileTab">
+					<a href="{{ link('members', $user) }}#credits" rel="nofollow" class="fauxBlockLink-linkRow u-concealed">
+						{$user.oc_primary.prefix}{$user.oc_primary.balance|number($user.oc_primary.decimals)}{$user.oc_primary.suffix}
+					</a>
+				<xf:else />
+					<a href="{{ link('credits') }}" rel="nofollow" class="fauxBlockLink-linkRow u-concealed">
+						{$user.oc_primary.prefix}{$user.oc_primary.balance|number($user.oc_primary.decimals)}{$user.oc_primary.suffix}
+					</a>
+				</xf:if>
+			</dd>
+		</dl>
+	</xf:if>
+	</xf:if>
+	</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="oc_credits_profile_pane" description="Credits tab pane lazy-loading member balances" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[	<!--[XF:tab_panes:end]-->]]></find>
+    <replace><![CDATA[	<xf:if is="$xf.visitor.hasPermission('general', 'ocView') and $user.canViewFullProfile()">
+	<xf:if is="$xf.options.ocShowProfileTab">
+	<xf:if is="$user.oc_balances is not empty">
+		<li data-href="{{ link('credits/member', '', {'user_id': $user.user_id, 'currency_id': $xf.request.get('currency_id', 0)}) }}" data-oc-credits-pane="1" role="tabpanel" aria-labelledby="credits">
+			<div class="blockMessage">{{ phrase('loading...') }}</div>
+		</li>
+	</xf:if>
+	</xf:if>
+	</xf:if>
+	<!--[XF:tab_panes:end]-->]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="oc_credits_profile_tab" description="Adds credits tab to member profiles" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[				<!--[XF:tabs:end]-->]]></find>
+    <replace><![CDATA[				<xf:if is="$xf.visitor.hasPermission('general', 'ocView') and $user.canViewFullProfile()">
+				<xf:if is="$xf.options.ocShowProfileTab">
+				<xf:if is="$user.oc_balances is not empty">
+					<a href="{{ link('credits/member', '', {'user_id': $user.user_id}) }}"
+						rel="nofollow"
+						class="tabs-tab"
+						id="credits"
+						role="tab">{{ phrase('oc_credits') }}</a>
+					<xf:js src="vendor/OpenCredits/Credits/oc_credits_tab.js" />
+				</xf:if>
+				</xf:if>
+				</xf:if>
+				<!--[XF:tabs:end]-->]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="oc_credits_postbit" description="Shows visible credit balances in postbit user extras" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[					<xf:if is="$extras.reaction_score">
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('reaction_score') }}</dt>
+							<dd>{$user.reaction_score|number}</dd>
+						</dl>
+					</xf:if>]]></find>
+    <replace><![CDATA[					<xf:if is="$extras.reaction_score">
+						<dl class="pairs pairs--justified">
+							<dt>{{ phrase('reaction_score') }}</dt>
+							<dd>{$user.reaction_score|number}</dd>
+						</dl>
+					</xf:if>
+					<xf:if is="$xf.visitor.hasPermission('general', 'ocView')">
+					<xf:if is="$xf.options.ocShowPostbit">
+					<xf:foreach loop="$user.oc_balances" value="$ocBalance">
+						<dl class="pairs pairs--justified">
+							<dt>{$ocBalance.title}</dt>
+							<dd><a href="{{ link('credits', '', {'currency_id': $ocBalance.currency_id}) }}" class="u-concealed">{$ocBalance.prefix}{$ocBalance.balance|number($ocBalance.decimals)}{$ocBalance.suffix}</a></dd>
+						</dl>
+					</xf:foreach>
+					</xf:if>
+					</xf:if>]]></replace>
+  </modification>
+</template_modifications>

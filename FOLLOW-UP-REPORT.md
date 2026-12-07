@@ -1,93 +1,151 @@
-# OpenCredits — follow-up repair and verification
+# OpenCredits — Final Local Repair & Release Verification
 
-Date: 2026-12-07. Release: **1.0.1**. Add-on ID, namespace, author, routes, database prefix, design and features preserved. Base: `059bac4`; prior repairs: `42e5497`. This report supersedes initial claims only where explicitly stated below.
+## Executive summary
 
-## Outcome
+**Final release: OpenCredits 1.0.2 (version ID 1000270).** Verified locally on XenForo 2.3.14, PHP 8.4.28 and MariaDB 11.8.9. This continues commit `20e7213`, preserving base `059bac4`, OC-001/OC-002 repair commit `42e5497`, and all previous releases. No external repository was contacted, no environment dependency was reinstalled and no XenForo core file was modified.
 
-OC-001 and OC-002 are retained and independently re-exercised. OC-003 is repaired for member-facing transfers. OC-005 (post-commit exceptions incorrectly entering financial rollback/failure handling) is repaired for the examined money-operation side-effect paths. The package passed extraction, upgrade from the previous repaired 1.0.0, uninstall, clean installation, reinstallation and the regression suites on XenForo 2.3.14 / PHP 8.4.28 / MariaDB 11.8.9.
+This conservative pass fixes receipt retention and completed-transfer retry ordering. A version increment is necessary to migrate an already installed 1.0.1 schema safely. Existing branding, author `techwiz18`, add-on ID `OpenCredits/Credits`, namespaces, directory layout, templates, routes, permissions, features and previous repairs remain. Only one supported cleanup cron and its title phrase are added.
 
-This is **not complete verification of every feature, failure mode or supported platform**. See limitations below. No production deployment or modification of XenForo core was performed. The original and prior repaired ZIPs are unchanged.
-
-## Release
-
-`OpenCredits-Credits-1.0.1-REPAIRED.zip`
+**Built and independently verified install ZIP:**
+`/home/user/opencredits/working/releases/OpenCredits-Credits-1.0.2-REPAIRED.zip`
 
 SHA-256:
 ```
-8035d0ee72e554dd959dc444a3a94f68afe4c04d42043d4d4f5a88e3f613911a
+99def7793ffdf153198879e7c4adce3a9b28797c9e7506054a894cf79e8c21c7
 ```
 
-65 real files, 64 SHA-256 manifest entries. Every original package file remains. The two additional runtime files are `Service/TransferRequest.php` and `Service/PostCommit.php`. No tests, logs, credentials, audit documents or build configuration are included in the install ZIP. Version ID 1000170 provides a real upgrade path for the new receipt table; the identity is otherwise unchanged.
+The ZIP has 67 real files and 66 valid manifest hashes. Original/prior releases are unchanged. The archive was extracted into a new temporary directory and every extracted file compared with release source. A separately built archive is byte-identical. The ZIP was installed and upgraded on the disposable board before the final regression run. This is not a claim of universal security or complete coverage of every supported platform.
 
-## Transfer request idempotency (OC-003)
+## Findings and fixes
 
-- Each rendering obtains a 256-bit `random_bytes()` nonce, sender ID and expiry, signed with domain-separated HMAC-SHA-256 using XenForo's server-side global salt. Tokens live for 24 hours. Raw tokens and signing secrets are not persisted or logged.
-- Both wallet and profile-tab transfer forms include `oc_transfer_token`. A noncached User getter produces the token. Both templates were edited via XenForo entities and exported with its native release tool, not hand-edited XML.
-- The public POST controller requires a valid token. Existing POST/CSRF behavior, view/transfer permissions, flood check and account-standing checks remain in place.
-- `transfer()` accepts an optional fifth token argument for backwards compatibility with trusted integrations. **Public requests cannot omit the token.** Integrations omitting it retain their previous non-idempotent semantics.
-- A dedicated `xf_oc_transfer_request` table has a database primary/unique key on `token_hash` (SHA-256 of the entire token). Sender, recipient, currency and quantized amount are immutable receipt fields, not a user-editable note.
-- Under the existing ascending member-row locks, a locking receipt read either recognizes an identical completed request, refuses a changed payload, or reserves the token. Reservation, balance updates, mirrored primary balance and both ledger legs commit together. A rejection or exception rolls them all back.
-- Same-token retries return true without new ledger entries or repeated notifications. Distinct tokens represent intentional separate transfers. A failed attempt does not consume its token, so its amount/recipient can be corrected while still valid.
-- Expired tokens fail closed, even if previously successful: reload the form rather than silently issuing a new transfer. A change of signing salt similarly invalidates forms. Another member cannot replay a sender-bound token.
+### OC-006: successful transfer receipts retained indefinitely — fixed
 
-Four workers synchronized at a common start barrier used four independent MariaDB connections. All received success for the same request, but SQL showed exactly **one debit and one credit**. This is one transfer, not four. Amount, ledger, balance and primary mirror assertions run after every scenario.
+New `Service/TransferReceiptCleanup.php` and `Cron/TransferRequests.php` implement cleanup via XenForo's registered cron `ocTransferReceiptCleanup`, active hourly at minute **43**.
 
-## Post-commit exceptions (OC-005)
+**Policy:** delete only when `created_date < current_time - 604800` (strictly older than seven days). Tokens are sender-bound, signed and valid for at most 86400 seconds after reservation time. Thus the retention period provides six additional days of safety margin. Receipts exactly at the threshold remain until a later run. Expired receipts within the seven-day retention window also remain. This assumes a normally progressing server clock; a major backwards clock reset requires operational review, not relaxing token validation.
 
-Previously `adjust()`, `transfer()`, `redeem()` and `ContentCharge::purchase()` performed side effects after COMMIT while still inside a catch that called rollback and rethrew. `fireAdjustEvent()` already caught event errors, but its error logger could itself throw. Notifications/entity lookups/callbacks could also escape.
+Each invocation processes at most **four batches of 250 candidates**, at most **1,000 receipt deletions**. Batch sizes/counts are clamped even for direct callers. Candidate selection uses the new `created_date` index and is non-locking. Each deletion uses an exact primary key and rechecks the age predicate; no user, balance, ledger or currency row is locked or changed by cleanup. There is no long range-delete transaction. This avoids age-range/gap locks on new receipt inserts. Cleanup is repeatable, interruption-safe and safe when another cleaner already deleted a selected row. Large backlogs drain across runs; no unbounded catch-up loop was added.
 
-The financial try/catch now ends at COMMIT. Post-commit invalidation, events and transfer notifications are separately guarded by `PostCommit::run()`. Content-charge callbacks are guarded independently for both legs. Award alerts, demurrage callbacks and rebuild/prune cache clearing are protected. Event-error logging and backfill diagnostic logging cannot ordinarily escape into a financial failure response; logging failure has a minimal PHP error-log fallback. No rollback is attempted from these post-commit side-effect paths. Notification delivery is best effort, not guaranteed.
+Testing covered retained live receipts, one-hour-old receipts, expired-but-retained receipts, the exact cutoff, seven older candidates over multiple small batches, a 1001-row backlog proving the production 1000-row limit, repeated runs, the actual native `XF\Job\Cron` dispatcher, and cleanup while an independent transfer connection held its new receipt uncommitted. EXPLAIN confirmed `key=created_date`, access type `range`. These are functional/concurrency tests, not a production-scale throughput benchmark.
 
-Controlled test-only DB proxies throw after a ledger insertion and immediately before COMMIT. All four money methods roll back and expose an exception; SQL independently confirms no amount/ledger change. Transfer token reservations also roll back. Test-only overrides throw at the first post-commit event boundary and notification boundary: the transfer still returns true and the committed SQL state is unchanged by retry. An actual XenForo `oc_credits_adjust` listener throws on both legs; dispatch is counted, the service returns success and both financial legs persist. Adjust/redeem event faults and content-charge callback faults likewise preserve success and accounting.
+### OC-007: completed retries rejected by later account/currency changes — fixed
 
-These are controlled application faults, **not** simulated server crashes, deadlocks or an actual lost COMMIT acknowledgement. See the full transaction inventory in `Audit/POST-COMMIT-REVIEW.md`.
+`Transact::transfer()` now:
 
-## Independent verification of prior repairs
+1. Validates a provided token, sender binding and expiry before beginning a transaction.
+2. Locks sender/recipient user rows in ascending ID order, as before.
+3. Reads currency metadata to normalize amount, **without** treating inactive status as a rejection yet.
+4. Performs the locking receipt lookup. Sender, recipient, currency and normalized amount must match. An exact completed request returns true with no second reservation, debit, credit, ledger row, event or notification. Changed parameters return false. The rollback in this read-only retry branch only releases the *new lookup transaction*; it does not attempt to undo the original committed transfer.
+5. Only when there is no completed receipt, enforces account standing, active currency, member-visible currency and available funds, reserves the token, writes both ledger/balance legs and commits them atomically.
 
-`tests/reproduce-oc001.sh` temporarily substitutes only the pristine original Transact service into the disposable board and restores it using a shell trap. Independent worker processes stop in the unlocked dedupe check before release. Original: ledger=2, balance delta=2 with max_per_day=1 (expected reproduction failure). Repaired: ledger=1, delta=1. The existing daily-cap race separately runs without a dedupe key, preventing dedupe from masking a cap failure. Sequential tests also verify a dedupe key with no daily cap. The guarded locking-read implementation and the PHP 8.4 nullable by-reference signature were not rewritten.
+The public controller also had early currency/standing rejection, so fixing only the service was insufficient. It now validates the token early, resolves the currency without an active-only view filter and delegates new-transfer standing/visibility checks to the locked service path. A backwards-compatible sixth argument, `requireVisible`, is true for public requests and false by default for trusted callers. This preserves the old rule that a new public transfer cannot select a hidden currency while allowing recognition of a completed request after hiding/deactivation.
 
-The PHP 8.4 compatibility test now explicitly requires a registered visitor_setup listener before actual null/user event dispatch. This avoids mistaking an empty event dispatch for compatibility coverage.
+Tests verified recipient ban, sender ban at service level, currency deactivation/hiding, changed amount/recipient/currency, wrong sender, expired/malformed tokens, insufficient funds with no committed receipt, funding followed by successful retry of the same request/token, and duplicate retries without financial changes. Both public form modes were exercised through real controller action methods with actual permission and flood checks. Direct controller tests advance the test clock between retries to satisfy the existing flood interval.
 
-## Final verification and evidence
+## Entry-point review and security boundaries
 
-Authoritative current logs are under `Audit/followup/`:
+- `credits_index` (wallet) and `credits_member` (profile-tab) both POST to `credits/transfer-save` and include the existing hidden `oc_transfer_token`. These templates and the JS asset are byte-identical to 1.0.1.
+- Both forms use the same reviewed `actionTransferSave()` and tokenized service call. The POST-only assertion, logged-in view/transfer permissions, XenForo CSRF form/middleware mechanism and flood check remain. Tokenless public calls are rejected.
+- The hidden token is generated at rendering, not regenerated by the submission handler. Retrying the same serialized form/input reuses its token; error responses do not replace it. A deliberate page/form reload produces a new request token and is a separate intended request. The add-on's tab JavaScript does not manufacture or rotate transfer tokens.
+- The older `credits/transfer` action only redirects to the wallet; it does not write money. The public `credits` route and action naming are unchanged.
+- Source search found no other runtime caller of `Transact::transfer()` inside this add-on. The service remains a trusted integration API: callers intentionally omitting the optional fifth token retain legacy non-idempotent behavior; callers outside this local add-on were not available for inspection. Tests explicitly use both trusted and tokenized APIs.
+- Flood control still applies to HTTP/action requests, including duplicate submissions. A rapid retry can temporarily receive a flood rejection without changing money; retry the **same** token after the interval. Expired tokens fail closed, even if once successful. Do not automatically generate a replacement token to resolve an unknown outcome.
 
-| Area | Status | Evidence |
+## Database changes and upgrade compatibility
+
+`Setup::upgrade1000270Step1()` adds the ordinary `created_date` index only if absent. Fresh creation in `createTransferRequests()` includes the index. Running the migration twice was tested. The unique receipt primary key, fields and stored receipt format are unchanged. Native release import registers the cron and title phrase. There are no balance rewrites, receipt truncations or option/permission resets in the migration.
+
+Two **real upgrade paths**, each seeded before overlaying the new release and invoking `xf:addon-upgrade`, passed:
+
+- Previous repaired **1.0.0 → 1.0.2**: the existing 1000170 step first creates receipt storage, then the new index step runs safely.
+- Existing **1.0.1 → 1.0.2**: the existing successful receipt survives and the new index is added.
+
+Before/after hashes and row counts compare every pre-existing `xf_oc_*` table, all user primary mirrors, add-on option values and OpenCredits permission entries. Fixtures include financial history, balances, a custom secondary currency, a changed setting and a user-specific permission. All compared data was preserved, including the successful 1.0.1 receipt. The signed token issued before the 1.0.1 upgrade was also retried successfully afterwards, with the full data comparison proving no repeated financial write. Uninstall/clean-install/reinstall were additional isolated lifecycle tests, **not substitutes for these upgrades**. Source overlays in the harness replace only the disposable add-on directory, so old-version tests do not accidentally retain newer PHP files.
+
+## Transaction handling and previous repairs
+
+OC-001's locked dedupe/daily-cap guard and OC-002's nullable by-reference listener signature are unchanged. The original award race was reproduced again with independent workers: original service produces ledger=2/delta=2, repaired service ledger=1/delta=1. A separate daily-cap race without a dedupe key also passes. Actual registered `visitor_setup` dispatch for null and user passes on PHP 8.4.
+
+Post-COMMIT protection introduced in 1.0.1 remains unchanged. The transfer's financial try/catch ends at COMMIT; notification/event/cache work is guarded outside it. Completed receipt retries return before these side effects. The regression suite again injects transaction, before-COMMIT, post-COMMIT, event and notification faults and independently checks money and receipt state. Committed operations retain caller-visible success when notification/event handling fails; failed pre-commit work leaves no committed money or token reservation. Notifications remain best effort, with no durable outbox.
+
+## Exact commands and final results
+
+Run from `/home/user/opencredits/working` using the existing runtime configured by `tests/env.sh`:
+
+```bash
+bash tests/final-lifecycle.sh > Audit/final-local/lifecycle.log 2>&1
+bash tests/run-final-local.sh
+```
+
+The executable index check is:
+```bash
+source tests/env.sh
+"$OC_PHP" tests/cleanup-index.php > Audit/final-local/cleanup-index.log 2>&1
+python3 tests/verify-release.py > Audit/final-local/package.log
+python3 tests/build-release.py /tmp/oc-independent-release.zip
+cmp releases/OpenCredits-Credits-1.0.2-REPAIRED.zip /tmp/oc-independent-release.zip
+```
+
+`run-final-local.sh` invokes the following real scripts/commands, storing each result under `Audit/final-local/`:
+
+| Verification | Result | Evidence |
 |---|---|---|
-| Functional operations, ledger sums, mirror, precision | PASS, 16 checks | `functional.log` |
-| Idempotency, four-worker race, faults and accounting | PASS, 81 assertions | `followup.log` |
-| Existing five concurrency scenarios | PASS | `concurrency.log` |
-| Original OC-001 reproduction, repaired behavior | PASS (original intentionally fails) | `oc001-before.log`, `oc001-after.log` |
-| Actual PHP 8.4 listener dispatch | PASS | `listener-compatibility.log` |
-| Wallet/profile forms: valid token and retained CSRF | PASS, server-side template rendering | `form-render.log` |
-| Upgrade 1.0.0 → 1.0.1, uninstall/install/reinstall | PASS | `lifecycle.log` |
-| Schema / persisted UI and event data | PASS: 12 tables, column, 9 listeners, 3 extensions, 5 routes, 20 templates; removed on uninstall | `lifecycle.log` |
-| PHP lint, JSON validation, class lint, 1237 templates, rebuild | PASS | `static.log` |
-| CRC, manifest, file coverage, exact source and preservation | PASS | `package.log` |
-| Byte-identical rebuild from committed release artifacts | PASS | `reproducible.log` |
+| Existing functional/accounting suite | PASS, 16 checks | functional.log |
+| Previous idempotency and transaction fault suite | PASS, 81 assertions, including four independent same-token workers | followup.log |
+| New cleanup/retry/accounting suite | PASS, 67 assertions, including held-transfer worker | final-local.log |
+| Wallet/profile direct controller actions, permission/flood/POST checks | PASS, 19 assertions | transfer-controller.log |
+| Actual XF cron job dispatch and rescheduling | PASS, 3 assertions | cron-job.log |
+| Existing concurrency scenarios | PASS, all five | concurrency.log |
+| Original/repaired award race | PASS; original failure is intentional reproduction | oc001-before.log, oc001-after.log, reproduction.log |
+| Registered PHP 8.4 listener dispatch | PASS | listener-compatibility.log |
+| Both server-rendered forms: token and CSRF field | PASS | form-render.log |
+| PHP syntax, JSON validation, class lint, template compilation, rebuild | PASS: 37 PHP files, 1237 templates | static.log |
+| All-account/all-currency balance, snapshot, ledger and mirror reconciliation; transfer conservation | PASS | reconciliation.log |
+| True upgrades with preservation, repeated migration, uninstall, clean install, reinstall | PASS | lifecycle.log |
+| Indexed cleanup lookup | PASS, actual EXPLAIN | cleanup-index.log |
+| Archive extraction/source/manifest/structure/identity checks | PASS, 67 files / 66 hashes | package.log |
+| Independently rebuilt archive bytes | PASS, cmp identical | reproducible.log |
+| Previous-fix and source-diff preservation | PASS | diff-review.log |
 
-Native release XML was exported with XenForo tooling. Deterministic final packaging stores entries uncompressed, sorted, with fixed timestamps and permissions; this removes zip compressor/version and wall-clock variability. Source and exported artifacts are included, so packaging can be reproduced without distributing XenForo core.
+Static commands include `find upload -name '*.php' ... php -l`, `xf-addon:validate-json OpenCredits/Credits`, **`xf-dev:class-lint` with no positional argument**, `xf-dev:recompile-templates` and `oc-credits:rebuild`. The full shell invocation is preserved in `tests/run-final-local.sh`. Native cron creation and release export/build logs are `cron-authoring.log` and `native-build.log`; generated XML was produced by XenForo tooling, not hand-edited.
 
-### Harness/release issues encountered and resolved
+### Harness corrections, not hidden successes
 
-The old functional suite's global nonnegative assertion included unrelated intentional admin-negative fixtures; it now examines its own four fixtures. Random redeem fixtures are normalized using the production normalizer, avoiding failures from stripped 0/1 characters. The suite now exits nonzero on failed assertions. A missing concurrency barrier directory caused an early failed attempt; the runner now creates it with mktemp.
+A first upgrade fixture omitted required `permission_value_int`; fixed and both upgrade paths rerun. XenForo's default CLI exception renderer could return exit status zero for uncaught test errors, so the disposable bootstrap now installs a test-only nonzero exception handler. A floating-point exact-equality assertion was replaced with the same decimal tolerance used by the existing accounting tests. Cleanup tests now drain their own obsolete timestamp fixtures before exact batch-count assertions, making repeated runs independent. The initial class-lint command used an unsupported positional argument; corrected to the documented argument-free command and rerun. Final authoritative logs listed above contain the completed verification; early ad-hoc logs are not substitutes for those results.
 
-Saving templates generated a *partial* `_output` directory on the disposable development board. Development-mode installation then imported only those files, omitting other add-on data. The partial output was moved aside, and lifecycle verification was strengthened to check persisted listeners, extensions, routes and templates, not merely tables. The final tests use release XML, with no partial `_output` override. XenForo's default builder omitted the external JS asset; `build.json` now declares it explicitly. Native build hashes come from the generated archive, not the old installed manifest. Final ZIP bytes and all 64 manifest entries were checked after these corrections.
+## Modified files
 
-## Documentation and repository
+Runtime changes relative to `20e7213`:
 
-The repository now includes current and historical reports, all fourteen required audit documents (including the previously missing `SOURCE-VERIFICATION.md`), test scripts, setup and reproduction instructions, raw evidence and releases. `FILE-MANIFEST.txt` enumerates repository deliverables. `Audit/INITIAL-REPORT.md` and the earlier audit bodies are historical records, not new test claims. Current addenda point to this report. No database dumps, XenForo core, runtime config, credentials, sessions or raw request tokens are published.
+- `upload/src/addons/OpenCredits/Credits/Pub/Controller/Credits.php`
+- `upload/src/addons/OpenCredits/Credits/Service/Transact.php`
+- `upload/src/addons/OpenCredits/Credits/Service/TransferReceiptCleanup.php` (new)
+- `upload/src/addons/OpenCredits/Credits/Cron/TransferRequests.php` (new)
+- `upload/src/addons/OpenCredits/Credits/Setup.php`
+- `upload/src/addons/OpenCredits/Credits/addon.json`
+- Native-generated `_data/cron.xml`, `_data/phrases.xml` and `hashes.json` in the same add-on directory.
 
-Independent verification here means fresh reproductions and independent worker connections plus source/diff review in this session. The installed agent files provide guidance, not a delegation runtime; no separate reviewer agents or external auditor are claimed.
+Tests, current documentation, raw evidence, checksums and package inventories are also updated. Exact complete added/modified-file inventory: `Audit/final-local/CHANGED-FILES.txt`. Original templates, JS, routes, permissions, existing listener code and the previous post-commit helper modules were checked unchanged.
+
+## Upgrade instructions
+
+1. Back up the board files and database. Use staging before production.
+2. Use **1.0.2**, not a relabelled 1.0.1, so XenForo applies the schema migration.
+3. Extract `OpenCredits-Credits-1.0.2-REPAIRED.zip` and merge its `upload/` contents into the forum root using the normal XenForo procedure; do not uninstall the existing add-on.
+4. Upgrade OpenCredits in the ACP or run the existing PHP CLI: `php cmd.php xf:addon-upgrade OpenCredits/Credits`.
+5. Verify `xf_oc_transfer_request` retains its primary key and now has `created_date` index; confirm the active `ocTransferReceiptCleanup` cron entry, hourly at :43. Normal XenForo cron execution requires its usual traffic/job runner.
+6. Existing receipts and money stay intact. Old form tokens remain valid until their normal expiry (provided the existing signing salt is unchanged). Cleanup only removes receipts older than seven days. For a large pre-existing backlog, let bounded hourly runs drain it; do not truncate the table.
+
+Do not copy tests, reference packages, reports, logs or development output into a live forum. The install ZIP excludes these. Do not leave a partial `_output` override on a development board during release-XML lifecycle tests.
 
 ## Remaining limitations
 
-- NOT TESTED: browser JavaScript interaction and full HTTP POST/controller/flood UX in this follow-up. Both templates are server-rendered and both public actions share the reviewed handler, but this does not prove browser behavior. Historical HTTP smoke tests are not represented as newly rerun tests.
-- NOT TESTED: real connection loss during COMMIT, database crash/recovery, deadlock retry, long soak/load, notification transport failures, failing database logger infrastructure, PHP 8.2/8.3, MySQL 8 and Apache runtime. Only PHP 8.4.28 / MariaDB 11.8.9 / XF 2.3.14 was exercised here.
-- Important: if the COMMIT acknowledgement itself is lost, the native adapter may not know whether the transaction committed. No code promises otherwise. Retrying the **same valid token** resolves the transfer without duplicate debit; do not generate a fresh token automatically. Unknown outcomes for non-idempotent adjustments remain an integration concern.
-- Nested XenForo transactions are savepoints. Events/cache/alerts in a service called inside an outer transaction are not durably deferred to the outermost COMMIT. This pre-existing lifecycle constraint remains; durable notification delivery/deferred dispatch would require an agreed transaction-aware outbox or equivalent design. Financial writes still belong to the outer transaction.
-- Post-commit side effects are best effort and have no persistent retry/outbox. One failed side effect can skip later work within the same guarded transfer callback, but cannot turn the completed transfer into a failure. Successful token retries do not replay alerts.
-- Receipts are retained indefinitely (one row per successful tokenized transfer); no retention scheduler is added. Tokens expire after 24 hours; expired retries are refused without writes.
-- Existing partial coverage for banned/disabled/inactive fixture variants, some backfill/demurrage/admin paths and older-version upgrades remains partial. The new schema upgrade is tested only from the prior repaired 1.0.0 package.
+- Browser JavaScript interaction and complete HTTP dispatch/CSRF middleware were not browser-tested in this final pass. Direct controller action tests are explicitly distinguished from full HTTP tests; both rendered forms retain the real CSRF field and the existing middleware path is unchanged.
+- No real network-loss-at-COMMIT, crash/recovery, forced deadlock/retry or long load/soak test. A lost COMMIT acknowledgement can remain an unknown outcome; retry the same still-valid token rather than minting a new one.
+- No PHP 8.2/8.3, MySQL, Apache or other XF version verification. Actual tested versions are given above and recorded by the database-backed reconciliation script.
+- No deferred outermost-transaction notifications or durable outbox. Existing nested-transaction/savepoint semantics remain; financial writes belong to their outer transaction. Notification errors do not reverse committed money.
+- Completed retries use current currency precision to normalize submitted amount; changing precision or deleting/renaming destination entities is outside the tested ban/deactivation scenarios. Rapid public retries can still be flood-limited as required by the preserved security control.
+- Cleanup throughput is bounded, not promised to outrun every traffic level; an extremely large backlog or disabled cron can leave old rows longer, never shorten the safety window. No production-scale benchmark or clock-rollback recovery test was performed.
+- Earlier partial coverage of some admin/backfill/demurrage/edge-state paths remains partial. No independent external auditor or separately delegated agent is claimed.
 
-No claim of universal security, exact-once external notifications or complete verification is made.
+Historical 1.0.1 report: `Audit/FOLLOW-UP-1.0.1.md`. Previous packages and Git commits remain recoverable locally. Exact final commit is supplied with delivery and can be obtained from `git rev-parse HEAD` in the repository.

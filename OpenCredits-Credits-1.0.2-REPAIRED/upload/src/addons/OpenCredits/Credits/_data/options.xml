@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="ocDayBoundary" edit_format="radio" data_type="string" advanced="0">
+    <default_value>utc</default_value>
+    <edit_format_params>utc={{ phrase('oc_day_utc') }}
+board={{ phrase('oc_day_board') }}
+fixed={{ phrase('oc_day_fixed') }}</edit_format_params>
+    <relation group_id="ocCredits" display_order="60"/>
+  </option>
+  <option option_id="ocDayOffsetHours" edit_format="spinbox" data_type="integer" advanced="0">
+    <default_value>0</default_value>
+    <edit_format_params>min=-12
+max=14</edit_format_params>
+    <relation group_id="ocCredits" display_order="61"/>
+  </option>
+  <option option_id="ocHistoryRetentionDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>0</default_value>
+    <edit_format_params>min=0</edit_format_params>
+    <relation group_id="ocCredits" display_order="62"/>
+  </option>
+  <option option_id="ocInflationBalanceCap" edit_format="textbox" data_type="unsigned_numeric" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="ocCredits" display_order="71"/>
+  </option>
+  <option option_id="ocInflationDemurrageDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>7</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="ocCredits" display_order="74"/>
+  </option>
+  <option option_id="ocInflationDemurrageRate" edit_format="textbox" data_type="unsigned_numeric" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="ocCredits" display_order="73"/>
+  </option>
+  <option option_id="ocInflationEnabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="ocCredits" display_order="70"/>
+  </option>
+  <option option_id="ocInflationFaucetDaily" edit_format="textbox" data_type="unsigned_numeric" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="ocCredits" display_order="72"/>
+  </option>
+  <option option_id="ocProfileTabMode" edit_format="radio" data_type="string" advanced="0">
+    <default_value>auto</default_value>
+    <edit_format_params>auto={{ phrase('oc_profile_tab_auto') }}
+wallet={{ phrase('oc_profile_tab_wallet') }}
+member={{ phrase('oc_profile_tab_member') }}</edit_format_params>
+    <relation group_id="ocCredits" display_order="41"/>
+  </option>
+  <option option_id="ocSendEarnAlerts" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="50"/>
+  </option>
+  <option option_id="ocShowMenu" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="20"/>
+  </option>
+  <option option_id="ocShowPostbit" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="10"/>
+  </option>
+  <option option_id="ocShowProfileStats" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="30"/>
+  </option>
+  <option option_id="ocShowProfileTab" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="40"/>
+  </option>
+  <option option_id="ocShowTransfer" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="12"/>
+  </option>
+  <option option_id="ocShowWalletRedeem" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="ocCredits" display_order="11"/>
+  </option>
+</options>

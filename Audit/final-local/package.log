@@ -1,0 +1,7 @@
+PASS preserved OpenCredits-Credits-1.0.0-ORIGINAL.zip
+PASS preserved OpenCredits-Credits-1.0.0-REPAIRED.zip
+PASS preserved OpenCredits-Credits-1.0.1-REPAIRED.zip
+PASS separate clean extraction, exact file-set and byte comparison; manifest/version/author verified
+PASS ZIP CRC; 67 source files; 66 manifest entries; no original files removed; exact source match
+SHA-256 99def7793ffdf153198879e7c4adce3a9b28797c9e7506054a894cf79e8c21c7
+PASS strict runtime path/type whitelist; no test/development/config/dump artifacts

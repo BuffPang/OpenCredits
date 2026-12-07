@@ -9,13 +9,13 @@ PASS changed payload no writes
   database=[105,15,2]
 PASS four workers at barrier
 PASS concurrent worker response
-  {"connection":494,"result":true} 
+  {"connection":561,"result":true} 
 PASS concurrent worker response
-  {"connection":496,"result":true} 
+  {"connection":562,"result":true} 
 PASS concurrent worker response
-  {"connection":495,"result":true} 
+  {"connection":560,"result":true} 
 PASS concurrent worker response
-  {"connection":493,"result":true} 
+  {"connection":559,"result":true} 
 PASS independent connections
 PASS same token exactly one transfer
   database=[100,20,4]

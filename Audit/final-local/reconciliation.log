@@ -1,0 +1,4 @@
+PASS all 178 account primary ledger/snapshot/balance/mirrors reconciled
+PASS every cached currency balance reconciled
+PASS transfer ledger conserves currency globally
+Runtime: XF 2.3.14; PHP 8.4.28; MariaDB 11.8.9-MariaDB-0+deb13u1 from Debian

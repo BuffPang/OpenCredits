@@ -1,0 +1,88 @@
+PASS new member transfer succeeds
+PASS new transfer has one debit and credit with quantization
+PASS exact normalized retry succeeds
+PASS exact retry no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS completed retry after recipient ban
+PASS banned retry no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS new transfer to banned recipient refused
+PASS new banned transfer no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS completed retry after currency deactivation
+PASS inactive currency retry no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS new inactive currency transfer refused
+PASS new inactive transfer no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS completed retry after currency hidden
+PASS new hidden member transfer refused
+PASS hidden currency paths no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS completed retry after sender ban at service layer
+PASS new banned sender transfer refused
+PASS sender standing paths no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS changed amount refused
+PASS changed amount no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS changed recipient refused
+PASS changed recipient no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS changed currency refused
+PASS changed currency no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS changed sender refused
+PASS changed sender no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS expired/invalid refused
+PASS expired/invalid no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS expired/invalid refused
+PASS expired/invalid no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS expired/invalid refused
+PASS expired/invalid no writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS insufficient funds refused
+PASS insufficient funds receipt rolled back
+PASS insufficient funds no money writes
+  reconciled={"110":{"balance":102.87,"ledger":102.87,"mirror":102.87,"rows":3},"111":{"balance":17.13,"ledger":17.13,"mirror":17.13,"rows":2},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS funds added
+PASS same failed token same request succeeds after funding
+PASS funded retry moves exactly 150 with two ledger legs
+PASS funded retry exact duplicate succeeds
+PASS funded retry no duplicate writes
+  reconciled={"110":{"balance":52.87,"ledger":52.87,"mirror":52.87,"rows":5},"111":{"balance":167.13,"ledger":167.13,"mirror":167.13,"rows":3},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS bounded cleanup two batches six deletions
+PASS cleanup drains remaining old receipt
+PASS unexpired/safety-margin/exact-threshold receipt retained
+PASS unexpired/safety-margin/exact-threshold receipt retained
+PASS unexpired/safety-margin/exact-threshold receipt retained
+PASS unexpired/safety-margin/exact-threshold receipt retained
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS receipt older than retention removed
+PASS cleanup repeat safe
+PASS real valid successful receipt retained
+PASS cleanup no financial changes
+  reconciled={"110":{"balance":52.87,"ledger":52.87,"mirror":52.87,"rows":5},"111":{"balance":167.13,"ledger":167.13,"mirror":167.13,"rows":3},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS hourly active cron registered
+PASS actual cron limits invocation to 1000 rows
+PASS actual cron subsequent run drains safely
+PASS registered cron no financial changes
+  reconciled={"110":{"balance":52.87,"ledger":52.87,"mirror":52.87,"rows":5},"111":{"balance":167.13,"ledger":167.13,"mirror":167.13,"rows":3},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+PASS independent active transfer reserved token
+PASS cleanup uses different connection
+PASS cleanup completes while active receipt transaction remains open
+PASS active transfer commits after cleanup
+  {"connection":603,"result":true} 
+PASS active transfer one debit one credit and receipt
+PASS active receipt retry successful
+PASS active receipt retry no writes
+  reconciled={"110":{"balance":51.87,"ledger":51.87,"mirror":51.87,"rows":6},"111":{"balance":168.13,"ledger":168.13,"mirror":168.13,"rows":4},"112":{"balance":15,"ledger":15,"mirror":15,"rows":2}}
+ALL FINAL LOCAL CHECKS PASS

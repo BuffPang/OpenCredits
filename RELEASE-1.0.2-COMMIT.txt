@@ -1,0 +1,7 @@
+Repository: /home/user/opencredits/working
+d33309399aff84e0cbf8320530fd5886b3b69df7
+d333093 Finalize complete final-local release change inventory
+6a0f60b Bound transfer receipt retention and recognize completed retries before eligibility checks; verify 1.0.2 upgrades
+20e7213 Fix tokenized transfer idempotency and isolate post-commit side effects; verify reproducible 1.0.1 release
+42e5497 Repair OC-001 concurrent duplicate award and OC-002 PHP 8.4 nullable parameter
+059bac4 Preserve original OpenCredits 1.0.0 release

@@ -1,4 +1,4 @@
-> Historical 1.0.0 baseline; current 1.0.1 scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
+> Historical 1.0.0 baseline; current release scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
 
 # Repair log
 
@@ -82,3 +82,20 @@ Earlier entries above describe 42e5497. OC-001's awardConflictLocked/guard logic
 ### Harness/release correctness
 
 Normalize randomly generated redeem fixtures using production semantics; limit the existing nonnegative assertion to its own fixtures; exit nonzero on assertion failure. Listener compatibility test now requires registered dispatch. Strengthen lifecycle verification beyond tables. Move partial disposable _output aside so release XML is used. Declare existing JS asset in build.json; preserve it byte-for-byte. Extract final native hashes from built ZIP before deterministic packaging. Rebuilt ZIP is byte-identical; source matches archive and all 64 manifest entries verify. These corrections are documented, not hidden test passes.
+
+---
+## Final-local release 1.0.2 (1000270)
+
+### OC-006 — receipt retention, repaired
+
+Successful receipt rows had no cleanup. Add `Service/TransferReceiptCleanup.php` and `Cron/TransferRequests.php`; register `ocTransferReceiptCleanup` hourly :43 through XenForo's make command and native release export. Retain strictly seven days (six-day margin beyond maximum token validity). Each invocation is capped at four batches of 250, using a non-locking indexed candidate read and exact-key deletes with an age recheck. Add age index in fresh schema and resumable upgrade1000270Step1. No ledger, balance or member row is changed by cleanup.
+
+Regression: final-local.php verifies live/threshold/margin rows, multiple batches, 1001-row backlog/1000-row cap, repeat calls and held active transfer on another connection; cron-job.php verifies native XF job dispatch/rescheduling; cleanup-index.php verifies EXPLAIN range index. PASS. No load/clock-rollback guarantee is claimed.
+
+### OC-007 — completed retry ordering, repaired
+
+Account/currency eligibility preceded receipt lookup in both service and public handler. Move the locked receipt lookup ahead of new-transfer eligibility; currency precision lookup is metadata, not an active/visible rejection. Public action validates token early and delegates standing/active/visible new-transfer checks to service. Add optional requireVisible sixth argument (true for public action; default false preserves trusted integrations). A completed identical request returns true even after banning or currency deactivation/hiding; altered payloads are refused without writes. Token binding/expiry, ascending member locks, receipt unique constraint and atomic reservation/ledger/balance writes remain intact.
+
+Regression: 67 final-local assertions plus 19 direct-controller assertions PASS. Both form modes reuse the same token. Existing 81 fault/idempotency assertions, 16 functional checks, five concurrency scenarios and before/after OC-001 reproduction rerun successfully. Post-commit helper, old templates/JS/routes/permissions and OC-001/OC-002 implementation preserved.
+
+Both 1.0.0 and 1.0.1 real upgrades (not reinstall substitutes) passed pre/post row-count/hash comparisons for existing financial data, currency customization, settings and permissions; the 1.0.1 successful receipt survived. Clean installation/uninstall/reinstall and repeat migration passed separately. See final-local/lifecycle.log and ../FOLLOW-UP-REPORT.md. Only PHP 8.4.28 / MariaDB 11.8.9 / XF 2.3.14 is claimed.

@@ -1,4 +1,4 @@
-> Historical 1.0.0 baseline; current 1.0.1 scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
+> Historical 1.0.0 baseline; current release scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
 
 # Feature inventory
 

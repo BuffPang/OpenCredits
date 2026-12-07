@@ -1,3 +1,13 @@
+# Current 1.0.2 release verification
+
+Current archive: `releases/OpenCredits-Credits-1.0.2-REPAIRED.zip`.
+SHA-256: `99def7793ffdf153198879e7c4adce3a9b28797c9e7506054a894cf79e8c21c7`.
+67 real runtime files / 66 matching manifest hashes. Native-generated cron.xml and phrases.xml add exactly one cleanup entry/title. Two new PHP files implement the cleanup. All older package hashes below remain unchanged. Current evidence: `final-local/package.log`, `final-local/reproducible.log`, `final-local/diff-review.log`. The current verifier extracts to a separate new directory and compares file sets and bytes. Current final report: `../FOLLOW-UP-REPORT.md`.
+
+---
+
+## Historical 1.0.1 provenance
+
 # Source verification and release provenance
 
 Original vendor archive: https://nukezero.com/OpenCredits-Credits-1.0.0.zip . No new download, alternate source or third-party add-on code was used for this follow-up.

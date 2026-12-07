@@ -1,4 +1,4 @@
-> Historical 1.0.0 baseline; current 1.0.1 scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
+> Historical 1.0.0 baseline; current release scope, corrections and results: `../FOLLOW-UP-REPORT.md`. Earlier status claims below are not new verification.
 
 # Test results
 
@@ -41,3 +41,8 @@ from a command actually executed in this session; raw output is in the
 The table above is historical 1.0.0 evidence, not a fresh HTTP/browser test. Current release 1.0.1 results and limitations are in `../FOLLOW-UP-REPORT.md`. Authoritative logs: `followup/functional.log` (16 PASS), `followup/followup.log` (81 PASS assertions), `followup/concurrency.log` (five scenarios), `followup/listener-compatibility.log`, `followup/form-render.log`, `followup/lifecycle.log`, `followup/static.log`, `followup/package.log`, `followup/reproducible.log` and both OC-001 reproduction logs. Final release was installed from its ZIP before rerunning these regressions. Some earlier in-progress logs in this folder are superseded by those filenames.
 
 Browser JS and full HTTP POST UX: NOT TESTED in follow-up. Real commit-ack loss, deadlock/soak/crash recovery, logger-backend failure, PHP 8.2/8.3, MySQL 8 and Apache: NOT TESTED. Some historical edge-case matrices remain partial. Fault injection is not a substitute for actual network/storage failure testing.
+
+---
+## Superseding final-local 1.0.2 results
+
+See `../FOLLOW-UP-REPORT.md` for commands and scope. All current raw results are under `final-local/`: functional 16 PASS; prior fault/idempotency suite 81 PASS; cleanup/retry suite 67 PASS; direct controller actions 19 PASS; native XF cron job 3 PASS; five concurrency scenarios PASS; original/repaired award reproduction PASS; PHP 8.4 registered dispatch PASS; both rendered forms PASS; 37 PHP lints, JSON, actual class-lint, 1237 templates, rebuild and global reconciliation PASS; real upgrades from 1.0.0/1.0.1 with data preservation, clean install, uninstall/reinstall, repeat migration PASS; clean extraction/67 files/66 manifest hashes and independent byte rebuild PASS. Browser/full HTTP middleware and real COMMIT loss/crash/deadlock/soak remain NOT TESTED.

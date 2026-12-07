@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="oc_code_edit" version_id="926" version_string="0.10.0"><![CDATA[<xf:title><xf:if is="$code.isInsert()">{{ phrase('ocadm_add_code') }}<xf:else />{{ phrase('ocadm_edit_code_x', {'code': $code.code}) }}</xf:if></xf:title>
+
+<xf:form action="{{ $code.isInsert() ? link('oc-codes/save') : link('oc-codes/save', $code) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="code" value="{$code.code}" label="{{ phrase('oc_code') }}" maxlength="32"
+				hint="{{ phrase('ocadm_code_hint') }}" />
+
+			<xf:selectrow name="currency_id" value="{$code.currency_id}" label="{{ phrase('ocadm_currency') }}">
+				<xf:foreach loop="$currencies" value="$currency">
+					<xf:option value="{$currency.currency_id}">{$currency.title}</xf:option>
+				</xf:foreach>
+			</xf:selectrow>
+
+			<xf:textboxrow name="amount" value="{$code.amount}" label="{{ phrase('oc_amount') }}" type="number" step="0.01"
+				hint="{{ phrase('ocadm_code_amount_hint') }}" />
+
+			<xf:numberboxrow name="max_uses" value="{$code.max_uses}" label="{{ phrase('ocadm_max_total') }}"
+				min="0" hint="{{ phrase('ocadm_code_max_hint') }}" />
+
+			<xf:textboxrow name="expiry" value="{{ $code.expiry_date ? date($code.expiry_date, 'Y-m-d') : '' }}" label="{{ phrase('ocadm_expiry') }}"
+				placeholder="{{ phrase('ocadm_expiry_placeholder') }}" />
+
+			<xf:if is="!$code.isInsert()">
+				<xf:formrow label="{{ phrase('ocadm_used_so_far') }}">{$code.use_label}</xf:formrow>
+			</xf:if>
+
+			<xf:checkboxrow>
+				<xf:option name="active" selected="$code.active" label="{{ phrase('ocadm_active') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow submit="{{ phrase('ocadm_save') }}" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="oc_code_list" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('admin_navigation.ocCodes') }}</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('oc-codes/add') }}" icon="add">{{ phrase('ocadm_add_code') }}</xf:button>
+</xf:pageaction>
+
+<xf:if is="$codes is not empty">
+	<div class="block">
+		<div class="block-container">
+			<div class="block-body">
+				<xf:datalist>
+					<xf:foreach loop="$codes" value="$code">
+						<xf:datarow
+							label="{$code.code}"
+							hint="{$code.Currency.title}: {$code.Currency.prefix}{$code.amount|number($code.Currency.decimals)}{$code.Currency.suffix} · {$code.use_label}{{ $code.expiry_date ? ' · ' . phrase('ocadm_expires_x', {'date': date($code.expiry_date)}) : '' }}{{ $code.active ? '' : ' · ' . phrase('ocadm_hint_inactive') }}"
+							href="{{ link('oc-codes/edit', $code) }}"
+							delete="{{ link('oc-codes/delete', $code) }}" />
+					</xf:foreach>
+				</xf:datalist>
+			</div>
+			<div class="block-footer">
+				<span class="block-footer-counter">{{ phrase('ocadm_x_codes', {'count': $total|number}) }}</span>
+				<xf:if is="$total > $perPage">
+					<xf:pagenav page="{$page}" perpage="{$perPage}" total="{$total}" link="oc-codes" />
+				</xf:if>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="blockMessage">{{ phrase('ocadm_no_codes') }}</div>
+</xf:if>
+]]></template>
+  <template type="admin" title="oc_currency_edit" version_id="926" version_string="0.10.0"><![CDATA[<xf:title><xf:if is="$currency.isInsert()">{{ phrase('ocadm_add_currency') }}<xf:else />{{ phrase('ocadm_edit_currency_x', {'title': $currency.title}) }}</xf:if></xf:title>
+
+<xf:form action="{{ $currency.isInsert() ? link('oc-currencies/save') : link('oc-currencies/save', $currency) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="title" value="{$currency.title}" label="{{ phrase('ocadm_title') }}" required="true"
+				hint="{{ phrase('ocadm_title_hint') }}" />
+
+			<xf:textboxrow name="prefix" value="{$currency.prefix}" label="{{ phrase('ocadm_prefix') }}"
+				hint="{{ phrase('ocadm_prefix_hint') }}" />
+
+			<xf:textboxrow name="suffix" value="{$currency.suffix}" label="{{ phrase('ocadm_suffix') }}"
+				hint="{{ phrase('ocadm_suffix_hint') }}" />
+
+			<xf:numberboxrow name="decimals" value="{$currency.decimals}" label="{{ phrase('ocadm_decimals') }}" min="0" max="2"
+				hint="{{ phrase('ocadm_decimals_hint') }}" />
+
+			<xf:checkboxrow>
+				<xf:option name="allow_negative" selected="$currency.allow_negative"
+					label="{{ phrase('ocadm_allow_negative') }}"
+					hint="{{ phrase('ocadm_allow_negative_hint') }}" />
+				<xf:option name="active" selected="$currency.active"
+					label="{{ phrase('ocadm_active') }}" hint="{{ phrase('ocadm_currency_active_hint') }}" />
+				<xf:option name="visible" selected="$currency.visible"
+					label="{{ phrase('ocadm_visible') }}" hint="{{ phrase('ocadm_visible_hint') }}" />
+				<xf:option name="is_primary" selected="$currency.is_primary"
+					label="{{ phrase('ocadm_primary') }}" hint="{{ phrase('ocadm_primary_hint') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow submit="{{ phrase('ocadm_save') }}" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="oc_currency_list" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('ocadm_currencies') }}</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('oc-currencies/add') }}" icon="add">{{ phrase('ocadm_add_currency') }}</xf:button>
+</xf:pageaction>
+
+<xf:if is="$currencies is not empty">
+	<div class="block">
+		<div class="block-container">
+			<div class="block-body">
+				<xf:datalist>
+					<xf:foreach loop="$currencies" value="$currency">
+						<xf:datarow
+							label="{$currency.title}"
+							hint="{{ phrase('ocadm_currency_sample_x', {'sample': $currency.prefix . 1|number($currency.decimals) . $currency.suffix, 'decimals': $currency.decimals}) }}"
+							href="{{ link('oc-currencies/edit', $currency) }}"
+							delete="{{ link('oc-currencies/delete', $currency) }}" />
+					</xf:foreach>
+				</xf:datalist>
+			</div>
+			<div class="block-footer block-footer--split">
+				<span class="block-footer-counter">{{ phrase('ocadm_currency_stats', {'c': $currencyCount|number, 'e': $eventCount|number, 't': $transactionCount|number, 'm': $memberCount|number}) }}</span>
+				<span class="block-footer-opposite">
+					<a href="{{ link('oc-tools') }}" class="button button--small">{{ phrase('ocadm_tools_title') }}</a>
+				</span>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="blockMessage">{{ phrase('ocadm_no_currencies') }}</div>
+</xf:if>
+]]></template>
+  <template type="admin" title="oc_event_edit" version_id="926" version_string="0.10.0"><![CDATA[<xf:title><xf:if is="$event.isInsert()">{{ phrase('ocadm_add_event') }}<xf:else />{{ phrase('ocadm_edit_event_x', {'trigger': $event.trigger}) }}</xf:if></xf:title>
+
+<xf:form action="{{ $event.isInsert() ? link('oc-events/save') : link('oc-events/save', $event) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:selectrow name="currency_id" value="{$event.currency_id}" label="{{ phrase('ocadm_currency') }}">
+				<xf:foreach loop="$currencies" value="$currency">
+					<xf:option value="{$currency.currency_id}">{$currency.title}</xf:option>
+				</xf:foreach>
+			</xf:selectrow>
+
+			<xf:selectrow name="trigger" value="{$event.trigger}" label="{{ phrase('ocadm_trigger') }}"
+				hint="{{ phrase('ocadm_trigger_hint') }}">
+				<xf:foreach loop="$triggers" key="$key" value="$label">
+					<xf:option value="{$key}">{$label}</xf:option>
+				</xf:foreach>
+			</xf:selectrow>
+
+			<xf:textboxrow name="amount" value="{$event.amount}" label="{{ phrase('oc_amount') }}" type="number" step="0.01"
+				hint="{{ phrase('ocadm_amount_hint') }}" />
+
+			<xf:numberboxrow name="max_per_day" value="{$event.max_per_day}" label="{{ phrase('ocadm_max_per_day') }}"
+				min="0" hint="{{ phrase('ocadm_max_hint') }}" />
+
+			<xf:textboxrow name="forum_ids" value="{$eventForumIds}" label="{{ phrase('ocadm_only_forums') }}"
+				placeholder="{{ phrase('ocadm_forum_placeholder') }}"
+				hint="{{ phrase('ocadm_forum_hint') }}" />
+
+			<xf:checkboxrow name="usergroup_ids[]" label="{{ phrase('ocadm_only_groups') }}"
+				hint="{{ phrase('ocadm_groups_hint') }}">
+				<xf:foreach loop="$userGroups" value="$userGroup">
+					<xf:option value="{$userGroup.user_group_id}" selected="{{ in_array($userGroup.user_group_id, $eventGroupIds) }}"
+						label="{$userGroup.title}" />
+				</xf:foreach>
+			</xf:checkboxrow>
+
+			<xf:checkboxrow>
+				<xf:option name="active" selected="$event.active" label="{{ phrase('ocadm_active') }}" />
+			</xf:checkboxrow>
+
+			<xf:checkboxrow>
+				<xf:option name="send_alert" selected="$event.send_alert" label="{{ phrase('ocadm_send_alert') }}"
+					hint="{{ phrase('ocadm_alert_hint') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow submit="{{ phrase('ocadm_save') }}" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="oc_event_list" version_id="928" version_string="0.10.1"><![CDATA[<xf:title>{{ phrase('ocadm_earning_events') }}</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('oc-events/add') }}" icon="add">{{ phrase('ocadm_add_event') }}</xf:button>
+</xf:pageaction>
+
+<xf:if is="$groups is not empty">
+	<xf:foreach loop="$groups" value="$group">
+		<div class="block">
+			<div class="block-container">
+				<h3 class="block-header">{$group.currency.title} <span class="u-muted">({$group.sample})</span></h3>
+				<div class="block-body">
+					<xf:datalist>
+						<xf:foreach loop="$group.events" value="$event">
+							<xf:datarow
+								label="{$event.display_label}"
+								hint="{$event.display_hint}"
+								href="{{ link('oc-events/edit', $event) }}"
+								delete="{{ link('oc-events/delete', $event) }}" />
+						</xf:foreach>
+					</xf:datalist>
+				</div>
+			</div>
+		</div>
+	</xf:foreach>
+	<div class="block">
+		<div class="block-container">
+			<div class="block-footer">
+				<span class="block-footer-counter">{{ phrase('ocadm_x_events', {'count': $total|number}) }}</span>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="blockMessage">{{ phrase('ocadm_no_events') }}</div>
+</xf:if>
+]]></template>
+  <template type="admin" title="oc_tools_adjust" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('ocadm_adjust_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<xf:if is="$ran">
+			<div class="block-body">
+				<div class="block-row block-row--separated">
+					{{ phrase('ocadm_adjusted_x', {'user': $targetUsername, 'amount': $amount, 'balance': $newBalance|number}) }}
+					{{ phrase('ocadm_adjust_logged') }}
+				</div>
+			</div>
+			<div class="block-footer">
+				<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+				<a href="{{ link('oc-tools/adjust') }}" class="button button--primary">{{ phrase('ocadm_adjust_another') }}</a>
+			</div>
+		<xf:else />
+			<xf:form action="{{ link('oc-tools/adjust-save') }}" class="block" ajax="true">
+				<div class="block-body">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_adjust_explain') }}
+					</div>
+					<xf:textboxrow name="username" value="{$username}" label="{{ phrase('ocadm_member') }}"
+						placeholder="{{ phrase('ocadm_username_placeholder') }}"
+						data-xf-init="auto-complete" data-ac-url="{{ link('members/find') }}"
+						data-single="true" minlength="2" required="required" />
+					<xf:selectrow name="currency_id" value="{$currencyId}" label="{{ phrase('ocadm_currency') }}">
+						<xf:foreach loop="$currencies" value="$currency">
+							<xf:option value="{$currency.currency_id}">{$currency.title}</xf:option>
+						</xf:foreach>
+					</xf:selectrow>
+					<xf:textboxrow name="amount" value="{$amount}" label="{{ phrase('oc_amount') }}" type="number" step="0.01"
+						hint="{{ phrase('ocadm_adjust_amount_hint') }}" required="required" />
+					<xf:textboxrow name="note" value="{$note}" label="{{ phrase('ocadm_note') }}" maxlength="255"
+						placeholder="{{ phrase('ocadm_note_placeholder') }}"
+						hint="{{ phrase('ocadm_note_hint') }}" />
+				</div>
+				<xf:submitrow submit="{{ phrase('ocadm_apply_adjustment') }}" />
+			</xf:form>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="admin" title="oc_tools_backfill" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('ocadm_backfill_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<xf:if is="$ran">
+			<div class="block-body">
+				<div class="block-row block-row--separated">
+					{{ phrase('ocadm_backfill_ran_x', {'count': $awarded|number}) }}
+					<xf:if is="$skipped is not empty">{{ phrase('ocadm_backfill_skipped_x', {'count': $skipped|count}) }}</xf:if>
+				</div>
+			</div>
+			<div class="block-footer">
+				<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+			</div>
+		<xf:else />
+			<xf:form action="{{ link('oc-tools/backfill-save') }}" class="block" ajax="true">
+				<div class="block-body">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_backfill_explain') }}
+					</div>
+					<xf:checkboxrow name="event_ids[]" label="{{ phrase('ocadm_events_backfill_label') }}">
+						<xf:foreach loop="$preview" value="$row">
+							<xf:option value="{$row.event_id}" selected="{{ !$row.ran }}"
+								label="{{ phrase('ocadm_backfill_option_x', {'label': $row.label, 'amount': $row.amount|number($row.decimals), 'currency': $row.currency, 'users': $row.users|number}) }}"
+								hint="{{ $row.ran ? phrase('ocadm_event_completed_hint') : '' }}" />
+						</xf:foreach>
+					</xf:checkboxrow>
+					<xf:textboxrow name="username" label="{{ phrase('ocadm_only_member') }}"
+						placeholder="{{ phrase('ocadm_only_member_placeholder') }}"
+						data-xf-init="auto-complete" data-ac-url="{{ link('members/find') }}"
+						data-single="true" minlength="2" />
+					<xf:checkboxrow>
+						<xf:option name="force" label="{{ phrase('ocadm_force_rerun') }}"
+							hint="{{ phrase('ocadm_force_hint') }}" />
+					</xf:checkboxrow>
+				</div>
+				<xf:submitrow submit="{{ phrase('ocadm_run_backfill') }}" />
+			</xf:form>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="admin" title="oc_tools_demurrage" version_id="942" version_string="0.14.0"><![CDATA[<xf:title>{{ phrase('ocadm_demurrage_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<xf:if is="$ran">
+			<div class="block-body">
+				<xf:if is="$busy">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_demurrage_busy') }}
+					</div>
+				<xf:elseif is="!$result.done" />
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_demurrage_incomplete', {
+							'accounts': $result.accounts|number,
+							'amount': $result.burned|number($result.decimals),
+							'currency': $preview.currency.title
+						}) }}
+					</div>
+				<xf:elseif is="$result.accounts > 0" />
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_demurrage_done', {
+							'accounts': $result.accounts|number,
+							'amount': $result.burned|number($result.decimals),
+							'currency': $preview.currency.title
+						}) }}
+					<xf:else />
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_demurrage_none') }}
+					</div>
+				</xf:if>
+				<div class="block-row block-row--separated">
+					<xf:if is="$preview.lastRun">
+						{{ phrase('ocadm_demurrage_last_run', {'date': date($preview.lastRun)}) }}
+					<xf:else />
+						{{ phrase('ocadm_demurrage_last_run_never') }}
+					</xf:if>
+				</div>
+			</div>
+			<div class="block-footer">
+				<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+			</div>
+		<xf:else />
+			<xf:if is="!$preview.active">
+				<div class="block-body">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_demurrage_disabled') }}
+					</div>
+				</div>
+				<div class="block-footer">
+					<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+				</div>
+			<xf:else />
+				<xf:form action="{{ link('oc-tools/demurrage-save') }}" class="block" ajax="true">
+					<div class="block-body">
+						<div class="block-row block-row--separated">
+							{{ phrase('ocadm_demurrage_explain') }}
+						</div>
+						<div class="block-row block-row--separated">
+							{{ phrase('ocadm_demurrage_rate', {'rate': $preview.rate, 'days': $preview.days|number}) }}
+						</div>
+						<div class="block-row block-row--separated">
+							<xf:if is="$preview.lastRun">
+								{{ phrase('ocadm_demurrage_last_run', {'date': date($preview.lastRun)}) }}
+							<xf:else />
+								{{ phrase('ocadm_demurrage_last_run_never') }}
+							</xf:if>
+						</div>
+						<xf:if is="$preview.nextRun">
+							<div class="block-row block-row--separated">
+								{{ phrase('ocadm_demurrage_next_run', {'date': date($preview.nextRun)}) }}
+							</div>
+						</xf:if>
+						<xf:if is="$preview.inProgress">
+							<div class="block-row block-row--separated">
+								{{ phrase('ocadm_demurrage_in_progress') }}
+							</div>
+						</xf:if>
+						<div class="block-row block-row--separated">
+							<xf:if is="$preview.accounts > 0">
+								{{ phrase('ocadm_demurrage_preview', {
+									'accounts': $preview.accounts|number,
+									'amount': $preview.total|number($preview.decimals),
+									'currency': $preview.currency.title
+								}) }}
+							<xf:else />
+								{{ phrase('ocadm_demurrage_none') }}
+							</xf:if>
+						</div>
+						<div class="block-row block-row--separated">
+							{{ phrase('ocadm_demurrage_force_note') }}
+						</div>
+					</div>
+					<xf:submitrow submit="{{ phrase('ocadm_demurrage_run') }}" />
+				</xf:form>
+			</xf:if>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="admin" title="oc_tools_index" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('ocadm_tools_title') }}</xf:title>
+
+<xf:if is="$tools is not empty">
+	<div class="block">
+		<div class="block-container">
+			<div class="block-body">
+				<xf:datalist>
+					<xf:foreach loop="$tools" value="$tool">
+						<xf:datarow
+							label="{$tool.label}"
+							hint="{$tool.hint}"
+							href="{$tool.link}" />
+					</xf:foreach>
+				</xf:datalist>
+			</div>
+		</div>
+	</div>
+<xf:else />
+	<div class="blockMessage">{{ phrase('ocadm_no_tools') }}</div>
+</xf:if>
+]]></template>
+  <template type="admin" title="oc_tools_prune" version_id="930" version_string="0.11.0-dev"><![CDATA[<xf:title>{{ phrase('ocadm_prune_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<xf:if is="$ran">
+			<div class="block-body">
+				<div class="block-row block-row--separated">
+					{{ phrase('ocadm_pruned_x', {'deleted': $deleted|number, 'snapshots': $snapshots|number}) }}
+				</div>
+			</div>
+			<div class="block-footer">
+				<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+			</div>
+		<xf:else />
+			<xf:form action="{{ link('oc-tools/prune-save') }}" class="block" ajax="true">
+				<div class="block-body">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_prune_explain') }}
+					</div>
+					<xf:if is="$preview is not empty">
+						<xf:foreach loop="$preview" value="$row">
+							<div class="block-row block-row--separated">
+								{{ phrase('ocadm_prune_preview_x', {'currency': $row.currency, 'rows': $row.rows|number, 'days': $days|number}) }}
+							</div>
+						</xf:foreach>
+					</xf:if>
+					<xf:numberboxrow name="days" value="{$days}" label="{{ phrase('ocadm_older_than_days') }}"
+						min="1" required="required" />
+				</div>
+				<xf:submitrow submit="{{ phrase('ocadm_run_prune') }}" />
+			</xf:form>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="admin" title="oc_tools_rebuild" version_id="926" version_string="0.10.0"><![CDATA[<xf:title>{{ phrase('ocadm_rebuild_title') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<xf:if is="$ran">
+			<div class="block-body">
+				<div class="block-row block-row--separated">
+					{{ phrase('ocadm_rebuilt_x', {'count': $rows|number}) }}
+				</div>
+			</div>
+			<div class="block-footer">
+				<a href="{{ link('oc-tools') }}" class="button">{{ phrase('ocadm_back_to_tools') }}</a>
+			</div>
+		<xf:else />
+			<xf:form action="{{ link('oc-tools/rebuild') }}" class="block" ajax="true">
+				<div class="block-body">
+					<div class="block-row block-row--separated">
+						{{ phrase('ocadm_rebuild_explain') }}
+					</div>
+				</div>
+				<xf:submitrow submit="{{ phrase('ocadm_rebuild_now') }}" />
+			</xf:form>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="admin" title="widget_def_options_oc_top_holders" version_id="934" version_string="0.12.0-dev"><![CDATA[<hr class="formRowSep" />
+
+<xf:numberboxrow name="options[limit]" value="{$options.limit}" min="1"
+	label="{{ phrase('ocadm_widget_limit') }}" />
+
+<xf:selectrow name="options[currency_id]" value="{$options.currency_id}"
+	label="{{ phrase('ocadm_widget_currency') }}">
+	<xf:option value="0">{{ phrase('ocadm_widget_currency_primary') }}</xf:option>
+	<xf:foreach loop="$currencies" value="$currency">
+		<xf:option value="{$currency.currency_id}">{$currency.title}</xf:option>
+	</xf:foreach>
+</xf:selectrow>
+
+<xf:checkboxrow label="{{ phrase('ocadm_widget_guest_visibility') }}"
+	hint="{{ phrase('ocadm_widget_show_guests_hint') }}">
+	<xf:option name="options[show_guests]" value="1" selected="{$options.show_guests}">
+		{{ phrase('ocadm_widget_show_guests') }}
+	</xf:option>
+</xf:checkboxrow>
+]]></template>
+  <template type="public" title="alert_user_oc_earn" version_id="926" version_string="0.10.0"><![CDATA[{{ phrase('oc_alert_earned', {'amount': $extra.prefix . $extra.amount|number($extra.decimals) . $extra.suffix, 'reason': $extra.reason}) }}
+<a href="{{ link('credits', '', {'currency_id': $extra.currency_id}) }}" class="fauxBlockLink-blockLink">{{ phrase('oc_view_history') }}</a>
+]]></template>
+  <template type="public" title="credits_index" version_id="1000170" version_string="1.0.1"><![CDATA[<xf:title>{{ phrase('oc_credits') }}</xf:title>
+
+<xf:if is="$showBalance">
+<div class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<div class="block-row block-row--separated">
+				<dl class="pairs pairs--justified">
+					<dt>{$currency.title}</dt>
+					<dd><strong>{$currency.prefix}{$balance|number($currency.decimals)}{$currency.suffix}</strong></dd>
+				</dl>
+				<xf:if is="$currencies|count > 1">
+					<div class="contentRow-minor">
+						{{ phrase('oc_switch_currency') }}:
+						<xf:foreach loop="$currencies" value="$c">
+							<xf:if is="$c.currency_id != $currency.currency_id">
+								<a href="{$switchUrls.{$c.currency_id}}" class="button button--small oc-credits-switch">{$c.title}</a>
+							</xf:if>
+						</xf:foreach>
+					</div>
+				</xf:if>
+			</div>
+		</div>
+	</div>
+</div>
+</xf:if>
+
+<xf:if is="$showRedeem">
+<div class="block">
+	<div class="block-container">
+		<h3 class="block-header">{{ phrase('oc_redeem_a_code') }}</h3>
+		<xf:form action="{{ link('credits/redeem-save') }}" ajax="true">
+			<xf:foreach loop="$formHidden" key="$name" value="$value">
+				<input type="hidden" name="{$name}" value="{$value}" />
+			</xf:foreach>
+			<div class="block-body">
+				<div class="block-row">
+					<div class="inputGroup">
+						<input type="text" name="code" class="input" placeholder="XXXX-XXXX-XXXX"
+							required="required" maxlength="32" aria-label="{{ phrase('oc_code') }}" />
+						<span class="inputGroup-splitter"></span>
+						<button type="submit" class="button button--primary">{{ phrase('oc_redeem') }}</button>
+					</div>
+				</div>
+			</div>
+		</xf:form>
+	</div>
+</div>
+</xf:if>
+
+<xf:if is="$showTransfer and $canSend">
+	<div class="block">
+		<div class="block-container">
+			<h3 class="block-header">
+				{{ phrase('oc_transfer') }}
+				<span class="u-pullRight">{$currency.prefix}{$balance|number($currency.decimals)}{$currency.suffix}</span>
+			</h3>
+			<xf:form action="{{ link('credits/transfer-save') }}" ajax="true">
+<input type="hidden" name="oc_transfer_token" value="{$xf.visitor.oc_transfer_token}" />
+				<input type="hidden" name="currency_id" value="{$currency.currency_id}" />
+				<xf:foreach loop="$formHidden" key="$name" value="$value">
+					<input type="hidden" name="{$name}" value="{$value}" />
+				</xf:foreach>
+				<div class="block-body">
+					<div class="block-row">
+						<div class="inputGroup">
+							<input type="text" name="to" class="input" placeholder="{{ phrase('oc_to_user') }}"
+								required="required" data-xf-init="auto-complete" data-ac-url="{{ link('members/find') }}"
+								data-single="true" minlength="2" aria-label="{{ phrase('oc_to_user') }}" />
+							<span class="inputGroup-splitter"></span>
+							<input type="number" name="amount" class="input" step="{$amountStep}" min="{$amountStep}"
+								placeholder="{{ phrase('oc_amount') }}" required="required" aria-label="{{ phrase('oc_amount') }}" />
+							<span class="inputGroup-splitter"></span>
+							<button type="submit" class="button button--primary">{{ phrase('oc_transfer') }}</button>
+						</div>
+					</div>
+				</div>
+			</xf:form>
+		</div>
+	</div>
+</xf:if>
+
+<div class="block">
+	<div class="block-container">
+		<h3 class="block-header">{{ phrase('oc_credits_history') }}</h3>
+		<div class="block-body">
+			<xf:if is="$entries is not empty">
+				<xf:foreach loop="$entries" value="$entry">
+					<div class="block-row">
+						<div class="contentRow">
+							<div class="contentRow-main">
+								<div class="contentRow-title">{$entry.label}</div>
+								<div class="contentRow-minor">
+									<xf:if is="$entry.detailUser">
+										<xf:username user="$entry.detailUser" />
+									<xf:elseif is="$entry.detailThread" />
+										{$entry.detail} <a href="{{ link('threads', $entry.detailThread) }}">{$entry.detailThread.title}</a>
+									</xf:if>
+									{{ date($entry.logDate) }}
+								</div>
+							</div>
+							<div class="contentRow-extra">
+								<xf:if is="$entry.amount > 0">+</xf:if>{$entry.amount|number($currency.decimals)}
+							</div>
+						</div>
+					</div>
+				</xf:foreach>
+			<xf:else />
+				<div class="block-row">{{ phrase('no_results_found') }}</div>
+			</xf:if>
+		</div>
+		<div class="block-footer">
+			<xf:if is="$total > $perPage">
+				<xf:pagenav page="{$page}" perpage="{$perPage}" total="{$total}" link="{$pagerLink}" params="{{ $pagerParams }}" />
+			</xf:if>
+			<span class="contentRow-minor">{{ phrase('oc_per_page') }}:</span>
+			<xf:foreach loop="$perPageUrls" key="$option" value="$url">
+				<xf:if is="$option == $perPage">
+					<span class="button button--small button--primary">{$option}</span>
+				<xf:else />
+					<a href="{$url}" class="button button--small oc-credits-per-page">{$option}</a>
+				</xf:if>
+			</xf:foreach>
+		</div>
+	</div>
+</div>
+]]></template>
+  <template type="public" title="credits_member" version_id="1000170" version_string="1.0.1"><![CDATA[<xf:title>{{ phrase('oc_credits') }}</xf:title>
+
+<div class="block">
+	<div class="block-container">
+		<h3 class="block-header">{{ phrase('oc_credits') }}</h3>
+		<div class="block-body">
+			<xf:foreach loop="$user.oc_balances" value="$ocBalance">
+				<div class="block-row">
+					<dl class="pairs pairs--justified">
+						<dt>{$ocBalance.title}</dt>
+						<dd>{$ocBalance.prefix}{$ocBalance.balance|number($ocBalance.decimals)}{$ocBalance.suffix}</dd>
+					</dl>
+				</div>
+			</xf:foreach>
+		</div>
+		<xf:if is="$isSelf">
+			<div class="block-footer">
+				<a href="{{ link('credits') }}" class="button button--primary">{{ phrase('oc_open_wallet') }}</a>
+			</div>
+		</xf:if>
+	</div>
+</div>
+
+<xf:if is="$showTransfer and !$isSelf and $canSend and $targetReceivable">
+	<div class="block">
+		<div class="block-container">
+			<h3 class="block-header">
+				{{ phrase('oc_send_credits') }}
+				<span class="u-pullRight">{$currency.prefix}{$senderBalance|number($currency.decimals)}{$currency.suffix}</span>
+			</h3>
+			<xf:form action="{{ link('credits/transfer-save') }}" ajax="true">
+<input type="hidden" name="oc_transfer_token" value="{$xf.visitor.oc_transfer_token}" />
+				<input type="hidden" name="currency_id" value="{$currency.currency_id}" />
+				<input type="hidden" name="oc_in_tab" value="1" />
+				<input type="hidden" name="to" value="{$lockedTo}" />
+				<div class="block-body">
+					<div class="block-row">
+						<div class="inputGroup">
+							<span class="inputGroup-text">{$lockedTo}</span>
+							<span class="inputGroup-splitter"></span>
+							<input type="number" name="amount" class="input" step="{$amountStep}" min="{$amountStep}"
+								placeholder="{{ phrase('oc_amount') }}" required="required" aria-label="{{ phrase('oc_amount') }}" />
+							<span class="inputGroup-splitter"></span>
+							<button type="submit" class="button button--primary">{{ phrase('oc_transfer') }}</button>
+						</div>
+					</div>
+				</div>
+			</xf:form>
+		</div>
+	</div>
+<xf:elseif is="$showTransfer and !$isSelf and $lockedTo and !$targetReceivable" />
+	<div class="blockMessage">{{ phrase('oc_cannot_receive') }}</div>
+</xf:if>]]></template>
+  <template type="public" title="oc_charge_author_stats" version_id="934" version_string="0.12.0-dev"><![CDATA[<div class="oc-charge-stats u-muted">
+	<ul class="listInline listInline--bullet">
+		<li>
+			<i class="fas fa-user" aria-hidden="true"></i>
+			<xf:if is="$count == 1">
+				{{ phrase('oc_charge_author_stats_unlocks_one', {'count': $count}) }}
+			<xf:else />
+				{{ phrase('oc_charge_author_stats_unlocks_many', {'count': $count}) }}
+			</xf:if>
+		</li>
+		<li>
+			<i class="fas fa-coins" aria-hidden="true"></i>
+			{{ phrase('oc_charge_author_stats_earned', {'total': $total}) }}
+		</li>
+	</ul>
+</div>
+]]></template>
+  <template type="public" title="oc_charge_locked" version_id="940" version_string="0.13.0"><![CDATA[<div class="blockMessage blockMessage--important oc-charge">
+	<div class="oc-charge-head">
+		<xf:fa icon="fa-lock" aria-hidden="true" />
+		{{ phrase('oc_charge_locked_title') }}
+	</div>
+	<div class="oc-charge-body">
+		<xf:if is="$isGuest">
+			<div>{{ phrase('oc_charge_login', {'price': $price}) }}</div>
+			<a href="{{ link('login') }}" class="button button--primary">{{ phrase('log_in') }}</a>
+		<xf:else />
+			<div>{{ phrase('oc_charge_price_hint', {'price': $price}) }}</div>
+			<xf:if is="$canAfford">
+				<xf:form action="{{ link('credits/unlock') }}" class="oc-charge-form">
+					<input type="hidden" name="content_type" value="{$contentType}" />
+					<input type="hidden" name="content_id" value="{$contentId}" />
+					<button type="submit" class="button button--primary">{{ phrase('oc_charge_unlock_for_x', {'price': $price}) }}</button>
+				</xf:form>
+			<xf:else />
+				<div class="blockMessage blockMessage--warning">{{ phrase('oc_charge_insufficient', {'balance': $balanceFormatted, 'price': $price}) }}</div>
+			</xf:if>
+		</xf:if>
+	</div>
+</div>
+]]></template>
+  <template type="public" title="oc_charge_unavailable" version_id="936" version_string="0.12.0-dev"><![CDATA[<div class="blockMessage blockMessage--important">{$message}</div>
+]]></template>
+  <template type="public" title="oc_widget_top_holders" version_id="930" version_string="0.11.0-dev"><![CDATA[<xf:if is="$holders is not empty">
+	<div class="block"{{ widget_data($widget) }}>
+		<div class="block-container">
+			<h3 class="block-minorHeader">{$title}</h3>
+			<div class="block-body">
+				<xf:foreach loop="$holders" value="$row">
+					<div class="block-row">
+						<div class="contentRow">
+							<div class="contentRow-figure">
+								<xf:avatar user="$row.user" size="xxs" />
+							</div>
+							<div class="contentRow-main contentRow-main--close">
+								<h3 class="contentRow-title">
+									<xf:username user="$row.user" />
+								</h3>
+							</div>
+							<div class="contentRow-extra">
+								{$row.formatted}
+							</div>
+						</div>
+					</div>
+				</xf:foreach>
+			</div>
+		</div>
+	</div>
+</xf:if>
+]]></template>
+</templates>

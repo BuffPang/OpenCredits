@@ -1,2 +1,2 @@
-8035d0ee72e554dd959dc444a3a94f68afe4c04d42043d4d4f5a88e3f613911a oc-reproducible.zip
-PASS byte-identical rebuild (stored entries, fixed metadata)
+8035d0ee72e554dd959dc444a3a94f68afe4c04d42043d4d4f5a88e3f613911a oc-final-rebuild.zip
+PASS byte-identical rebuild

@@ -1,0 +1,13 @@
+PASS OC-001 guarded locking read and award guard unchanged
+PASS preserved Listener.php
+PASS preserved Service/PostCommit.php
+PASS preserved Service/ContentCharge.php
+PASS preserved Service/BackfillRunner.php
+PASS preserved Service/DemurrageRunner.php
+PASS preserved Service/HistoryPrune.php
+PASS preserved Service/TransferRequest.php
+PASS preserved _data/templates.xml
+PASS preserved _data/routes.xml
+PASS preserved _data/permissions.xml
+PASS transfer post-commit side-effect boundary unchanged
+PASS source diff reviewed: receipt ordering, member visibility delegation, cleanup service/cron/index, version and native release artifacts only

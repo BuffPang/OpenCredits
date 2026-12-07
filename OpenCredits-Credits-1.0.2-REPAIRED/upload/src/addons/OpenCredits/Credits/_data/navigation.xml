@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation>
+  <navigation_entry navigation_id="ocCredits" display_order="700" navigation_type_id="basic" enabled="1"><![CDATA[{"display_condition":"$xf.visitor.hasPermission('general', 'ocView')","extra_attributes":[],"link":"{{ link('credits') }}"}]]></navigation_entry>
+</navigation>

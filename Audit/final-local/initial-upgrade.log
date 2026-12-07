@@ -1,0 +1,25 @@
+The following errors must be resolved before continuing:
+	 * This add-on contains the following files which have unexpected contents: src/addons/OpenCredits/Credits/addon.json, src/addons/OpenCredits/Credits/Pub/Controller/Credits.php, src/addons/OpenCredits/Credits/Service/Transact.php, src/addons/OpenCredits/Credits/Setup.php.
+Upgrading OpenCredits from 1.0.1 to 1.0.2...
+Upgrading
+Complete.
+
+Importing add-on data
+Importing... Add-on data (Admin navigation)
+Importing... Add-on data (Admin permission)
+Importing... Add-on data (Bb codes)
+Importing... Add-on data (Class extensions)
+Importing... Add-on data (Code events)
+Importing... Add-on data (Code event listeners)
+Importing... Add-on data (Cron)
+Importing... Add-on data (Navigation)
+Importing... Add-on data (Options)
+Importing... Add-on data (Option groups)
+Importing... Add-on data (Permissions)
+Importing... Add-on data (Permission interface groups)
+Importing... Add-on data (Phrases)
+Importing... Add-on data (Routes)
+Importing... Add-on data (Templates)
+Importing... Add-on data (Template modifications)
+Importing... Add-on data (Widget definitions)
+

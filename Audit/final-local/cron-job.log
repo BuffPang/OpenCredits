@@ -1,0 +1,3 @@
+PASS actual XF Job\Cron invokes registered cleanup and deletes old receipt
+PASS actual XF cron preserves fresh receipt and financial ledger
+PASS actual XF cron advances next_run
