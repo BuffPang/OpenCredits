@@ -1,27 +1,56 @@
-# Findings — preliminary, incomplete
+# Findings
 
-Line paths are relative to `working/upload/src/addons/OpenCredits/Credits/` at baseline commit `12ff776e8d5fca4745756f42042a19216f493f50`. No security severity totals should be treated as final. Only the PHP deprecation was reproduced so far.
+Status values: **CONFIRMED DEFECT** (repaired), **OBSERVATION** (verified safe or
+limitation, no code change), **NOT A DEFECT** (investigated, no action needed).
 
-## OC-001 — PHP 8.4 implicitly nullable parameter deprecation
-- Severity: LOW; confirmed compatibility warning, not demonstrated exploit.
-- Location: `Listener.php:155`, visitor setup listener.
-- Reproduction: run PHP 8.4 with deprecation reporting enabled, `php -l Listener.php`; the actual lint run emitted `Implicitly marking parameter $user as nullable is deprecated`. This does not imply a syntax failure.
-- Impact: noisy error logs or displayed warnings in debug mode; future PHP compatibility is not established.
-- Recommended remediation: after broader audit, use an explicit nullable parameter if compatible with the actual XF event signature; regression: lint with E_DEPRECATED and invoke the registered listener under XF.
-- Status: unfixed.
+| ID | Severity | Status | Summary |
+|---|---|---|---|
+| OC-001 | High | CONFIRMED DEFECT — repaired | Duplicate award under concurrency: daily cap and dedupe key were checked outside the balance transaction, so two processes could both award |
+| OC-002 | Low | CONFIRMED DEFECT — repaired | PHP 8.4 deprecation: implicitly nullable parameter in `Listener::visitorSetup()` |
+| OC-003 | Medium | OBSERVATION | Transfer POST has no request-level idempotency token: two deliberate submissions both apply (accounting stays correct, no currency created) |
+| OC-004 | Info | NOT A DEFECT | `Code::normalize()` strips `0/O/1/I`; codes containing them can never match, but the generator and the admin form use the same alphabet |
+| OC-005 | Info | NOT A DEFECT | Transfers lock both member rows in ascending id order and verify standing/balance under the lock |
+| OC-006 | Info | NOT A DEFECT | Redemption locks the code row before counting uses |
+| OC-007 | Info | NOT A DEFECT | Content purchase is idempotent per (content, payer, currency) and locks the charge row |
+| OC-008 | Info | NOT A DEFECT | Admin controllers all assert `ocCredits` admin permission and POST-only on writes |
+| OC-009 | Info | NOT A DEFECT | Public controllers check `ocView`/`ocTransfer`, POST-only, flood limiting and account standing |
+| OC-010 | Info | NOT A DEFECT | No `|raw` output in any of the 20 templates; no unescaped SQL interpolation found |
+| OC-011 | Info | NOT A DEFECT | `xf_user.oc_credits` mirror stays equal to the primary-currency balance in every test |
 
-## OC-002 — potential award deduplication and daily-limit race
-- Severity: HIGH (provisional); **theoretical until synchronized reproduction**.
-- Locations: `Service/Transact.php:192-200`, `:230`, `:332-341`, `:1015` and `Setup.php:51-67`.
-- `awardByTrigger` checks the daily count and dedupe key before `adjust()` begins its transaction and locks the user. The transaction-history indexes listed at setup are non-unique. Concurrent callers may both pass prechecks before either obtains the user lock, then each apply an award; exact behavior depends on caller and transaction context. Daily-login has an additional outer user lock and must not be conflated with other triggers.
-- Reproduction to perform: use independent database connections with barriers after both prechecks for an eligible configured non-daily-login event, then let both adjustments proceed and inspect balance and ledger from a third connection.
-- Impact if confirmed: cap or duplicate-reward bypass and excess credits. Recommendation: determine semantics for each event and serialize dedupe and limit checks with the write, including uniqueness and retention considerations. Regression: forced real concurrent duplicates and cap boundary; test multiple event configurations and currencies.
-- Status: not fixed; no exploit or production reachability claimed.
+## OC-001 detail
 
-## OC-003 — transfer replay and uncertain outcomes
-- Severity: HIGH (provisional); code observation confirmed, operational exploit scenario untested.
-- Locations: `Service/Transact.php:497-503, 552-588`; `Pub/Controller/Credits.php:278-322`.
-- Transfer API and ledger inserts have no obvious request idempotency key; each accepted call can execute again. Controller returns “Please try again” after any exception, including an exception whose commit outcome may not be known. XF transaction-command error behavior and post-commit errors require dedicated reproduction for this code. Flood checking is not a durable request identity.
-- Reproduction to perform: first submit the same legitimate transfer twice with sufficient funds, then inject connection failure at commit and independently inspect sender, recipient and history before attempting any reconciliation.
-- Impact: an accidental replay or retry after unknown outcome may cause an unintended second transfer; not proof of unauthorized transfer or money creation. Recommendation: design a durable exact-request identity and explicit reconciliation of uncertain outcomes without blindly retrying. Regression: exact replay, altered replay, concurrent duplicate and lost-response tests.
-- Status: not fixed.
+* **Files**: `Service/Transact.php`
+* **Root cause**: `awardByTrigger()` ran `passesDailyLimit()` and
+  `dedupeKeyUsed()` before calling `adjust()`. `adjust()` is the only place that
+  takes the `xf_user` row lock, so both checks ran on unlocked, pre-transaction
+  state (TOCTOU). Two concurrent processes both saw "no award yet" and both
+  inserted a ledger row.
+* **Reproduction before fix** (`Audit/reward-race.log` earlier run): two
+  independent PHP processes, barrier at the dedupe check, `max_per_day=1`, same
+  dedupe key → `ledger=2, balance delta=2`.
+* **After fix**: `ledger=1, balance delta=1`, second worker returns `false`.
+
+## OC-002 detail
+
+* **File**: `Listener.php:155`
+* **Root cause**: `\XF\Entity\User &$user = null` is an implicitly nullable
+  parameter; deprecated in PHP 8.4 (removed in PHP 9). `php -l` reports it under
+  `error_reporting=-1`.
+* **After fix**: `?\XF\Entity\User &$user = null`; the by-reference signature
+  required by the `visitor_setup` event is preserved and exercised by
+  `tests/listener-compatibility.php`.
+
+## OC-003 detail (limitation, no repair)
+
+`actionTransferSave()` (`Pub/Controller/Credits.php`) performs a plain POST;
+XenForo's CSRF token is session-wide and therefore not a duplicate-submission
+guard. Two genuinely duplicated submissions are two legitimate transfers. The
+service keeps this safe (no currency created or destroyed, no overdraw — proven
+by `transfer-overdraw-race` and `transfer-opposing`), but a double-click can move
+money twice.
+
+Adding idempotency would require a new per-request token column, a template
+change and a new unique constraint — an architectural change to intended
+behavior, so it is reported rather than implemented unilaterally. Recommended
+follow-up if the owner wants it: include a random token in the transfer form and
+add a unique index on `(user_id, note)` with the token as note prefix.

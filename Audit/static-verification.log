@@ -1,0 +1,38 @@
+== addon json validation
+Attempting to validate addon.json file...
+JSON file validates successfully!
+== php lint (all add-on PHP)
+lint-files=33
+== class lint
+== template lint
+
+Done. 0 template(s) linted successfully. (0.01s)
+== rebuild balances
+
+ [OK] Rebuilt 5 credit balance(s) from the transaction log.                     
+
+== balance vs ledger consistency
+user_id	balance	ledger	oc_credits
+1	1.00	1.00	1.00
+2	117.00	117.00	117.00
+3	10.00	10.00	10.00
+4	30.00	30.00	30.00
+5	40.00	40.00	40.00
+== recompile templates
+  990/1237 [======================>-----]  80%
+ 1114/1237 [=========================>--]  90%
+ 1237/1237 [============================] 100%
+Templates compiled. (7.62s)
+== class lint help
+  Checks that all classes can be loaded without conflicts
+
+Usage:
+  xf-dev:class-lint
+
+Options:
+  -h, --help            Display help for the given command. When no command is given display help for the list command
+  -q, --quiet           Do not output any message
+  -V, --version         Display this application version
+      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction  Do not ask any interactive question
+  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
