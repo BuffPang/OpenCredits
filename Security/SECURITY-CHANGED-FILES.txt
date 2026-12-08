@@ -1,0 +1,25 @@
+OpenCredits 1.0.2 — Security Audit Changed Files
+
+No source files were changed as a result of this security audit.
+
+Zero confirmed vulnerabilities were found, so no patches were applied to the
+OpenCredits add-on source. The existing 1.0.2 package is unchanged:
+
+  Package:  releases/OpenCredits-Credits-1.0.2-REPAIRED.zip
+  SHA-256:  99def7793ffdf153198879e7c4adce3a9b28797c9e7506054a894cf79e8c21c7
+  Files:    67 runtime files / 66 manifest entries
+
+Files created during this audit (test harness / deliverables only, not part of
+the release package):
+
+  SECURITY-AUDIT-REPORT.md
+  SECURITY-FINDINGS.md
+  SECURITY-TEST-RESULTS.md
+  SECURITY-TEST-MATRIX.md
+  SECURITY-REPAIR-LOG.md
+  SECURITY-LIMITATIONS.md
+  SECURITY-CHANGED-FILES.txt
+  tests/security.php             (adversarial security test script)
+  Audit/final-local/security.log (raw security test log)
+
+End of file.
