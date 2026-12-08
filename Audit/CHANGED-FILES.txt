@@ -1,0 +1,69 @@
+OpenCredits 1.0.2 — Changed Files
+
+NO SOURCE FILES WERE CHANGED.
+
+Zero confirmed vulnerabilities were found during the comprehensive security audit
+and production-readiness assessment. All existing protections (OC-001/002/003,
+post-commit handling, seven-day receipt retention, bounded cleanup, completed-
+transfer retry ordering, upgrade migration) were preserved and re-verified.
+
+The 1.0.2 release package is unchanged:
+
+  Package:  OpenCredits-Credits-1.0.2-REPAIRED.zip
+  SHA-256:  99def7793ffdf153198879e7c4adce3a9b28797c9e7506054a894cf79e8c21c7
+  Files:    67 runtime files / 66 manifest entries
+
+Files created during this assessment (reports, tests, deliverables only — not part
+of the release package):
+
+  ENVIRONMENT-INVENTORY.md
+  CODEBASE-ARCHITECTURE-AUDIT.md
+  BROWSER-SECURITY-RESULTS.md
+  SECURITY-TEST-MATRIX.md
+  SECURITY-FINDINGS.md
+  FINANCIAL-INTEGRITY-AND-RECONCILIATION.md
+  STAGING-DATASET-REPORT.md
+  CONCURRENCY-TEST-RESULTS.md
+  BROWSER-AND-HTTP-TEST-RESULTS.md
+  LOAD-TEST-RESULTS.md
+  DATABASE-PERFORMANCE-REPORT.md
+  CRON-AND-BACKGROUND-JOBS-REPORT.md
+  STABILITY-AND-RECOVERY-REPORT.md
+  BACKUP-RESTORE-AND-UPGRADE-REPORT.md
+  RECOMMENDATIONS.md
+  TECHNICAL-DEBT-REGISTER.md
+  PRODUCTION-READINESS-FINDINGS.md
+  REGRESSION-TEST-RESULTS.md
+  CLEANUP-IMPLEMENTATION-PLAN.md
+  CLEANUP-AND-OPTIMIZATION-REPORT.md
+  PERFORMANCE-BEFORE-AFTER.md
+  POST-CLEANUP-SECURITY-RESULTS.md
+  CHANGED-FILES.txt
+  FINAL-RELEASE-REPORT.md
+  README.md
+  CHANGELOG.md
+  INSTALLATION.md
+  UPGRADE.md
+  ADMINISTRATION.md
+  TECHNICAL-ARCHITECTURE.md
+  DATABASE-REFERENCE.md
+  CRON-REFERENCE.md
+  KNOWN-LIMITATIONS.md
+
+Test scripts created:
+
+  tests/security-local.php     (non-subprocess security suite)
+  tests/browser_security.py    (Playwright browser security tests)
+  tests/browser_http.py        (Playwright browser HTTP functional tests)
+  tests/financial-integrity.php (ledger reconciliation test)
+  tests/generate-dataset.php   (staging dataset generation)
+
+Raw logs:
+
+  Audit/final-local/security.log
+  Audit/final-local/security-local.log
+  Audit/final-local/browser-security.log
+  Audit/final-local/browser-http.log
+  Audit/final-local/financial-integrity.log
+
+End of file.

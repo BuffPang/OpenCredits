@@ -1,4 +1,0 @@
-rc=0 worker=1
-rc=0 worker=1
-Daily max=1; same dedupe key; ledger=2; balance delta=2
-FAIL: duplicate award / daily limit exceeded

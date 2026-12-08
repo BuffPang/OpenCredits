@@ -1,4 +1,0 @@
-rc=0 worker=0
-rc=0 worker=1
-Daily max=1; same dedupe key; ledger=1; balance delta=1
-PASS
